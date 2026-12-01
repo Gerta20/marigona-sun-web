@@ -1,0 +1,158 @@
+/* Marigona Sun — generated from tokens.json */
+:root, [data-theme="light"] {
+  --canvas: #ffffff; /* Page background. Light: white paper, as the brand book's text pages. Dark: Rich Black, as the brand book's cover and closing pages. */
+  --canvas-blush: #f7ede8; /* Quiet section band; a pale tint of Earthy Brown (derived). Body text on it is ink or ink-muted. */
+  --surface: #ffffff; /* Cards and fields. Sits on canvas or canvas-blush with a line border. */
+  --blush: #e6c2b4; /* Earthy Brown (brand primary). Large colour fields, the logo's ground, the light CTA. Text on it is always ink-on-blush. */
+  --blush-deep: #d9b2a3; /* Earthy Brown's darker ring (from the swatch). Pressed state on blush, hairline accents on blush grounds. */
+  --ink: #1b1d1a; /* Rich Black (brand primary). Headlines and body on canvas, canvas-blush and surface: 14.7:1+ in light, 14.7:1 in dark. */
+  --ink-on-blush: #1b1d1a; /* Text on blush in both themes (10.3:1). Never white on blush. */
+  --ink-muted: #5f5a57; /* Secondary text, captions, facts labels. 5.9:1 on canvas-blush (light), 7.7:1 on canvas (dark). */
+  --gray: #959595; /* Spanish Gray (brand primary). Decorative only: dividers on dark, the petal line motif, photo-free blocks. 3.0:1 on white, so never text. */
+  --line: #eae1dc; /* Hairline borders and dividers: warm, never cold grey. */
+  --taupe: #85625c; /* Deep Taupe (secondary). Links, eyebrows, focus ring, the accent text colour. 5.4:1 on canvas, 4.7:1 on canvas-blush (light); 8.8:1 on canvas (dark). */
+  --sun: #e3a960; /* Earth Yellow (secondary): the dandelion's sun. Used rarely, like sunlight: the 'available' state, one highlight per view. Text on it is ink-on-blush. */
+  --sun-soft: #f6e3cb; /* Tint of Earth Yellow (derived). Background of the available badge. */
+  --on-sun-soft: #7a4a16; /* Text on sun-soft: 6.0:1 (light). */
+  --sienna: #ae6545; /* Burnt Sienna (secondary). 'Last remaining' accent and warm illustration. 4.4:1 on white: use at 18px+ or as a fill with white bold text, else sienna-text. */
+  --sienna-text: #8f4e33; /* Burnt Sienna darkened for small text: 6.4:1 on white. */
+  --purple: #4d3e91; /* Supreme Purple (secondary). Evening and night moments only (night masterplan, events). Never in UI chrome. */
+  --on-dark: #ffffff; /* Text over Rich Black or the photo protection gradient. */
+  --scrim: rgba(27,29,26,0.62); /* Bottom-anchored photo protection under text. Rich Black at ~60%. */
+  --focus: var(--taupe); /* Keyboard focus ring: 2px, offset 2px. */
+  --shadow-sm: 0 1px 2px rgba(27,29,26,0.06); /* Sticky nav once scrolled. */
+  --shadow-md: 0 12px 32px rgba(133,98,92,0.14); /* Card on hover only: warm taupe daylight, never at rest. */
+}
+[data-theme="dark"] {
+  --canvas: #1b1d1a;
+  --canvas-blush: #262421;
+  --surface: #24221f;
+  --blush: #e6c2b4;
+  --blush-deep: #c9a293;
+  --ink: #f4eeea;
+  --ink-on-blush: #1b1d1a;
+  --ink-muted: #b5ada8;
+  --gray: #959595;
+  --line: #3a3633;
+  --taupe: #d9b2a3;
+  --sun: #e3a960;
+  --sun-soft: #3a2f22;
+  --on-sun-soft: #f0c98f;
+  --sienna: #d98b67;
+  --sienna-text: #e7a688;
+  --purple: #9a8ce0;
+  --on-dark: #ffffff;
+  --scrim: rgba(27,29,26,0.70);
+  --focus: var(--taupe);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 12px 32px rgba(0,0,0,0.5);
+}
+:root {
+  --space-1: 4px; /* Hairline gaps, icon-to-text. */
+  --space-2: 8px; /* Inside chips and badges. */
+  --space-3: 12px; /* Label to field. */
+  --space-4: 16px; /* Card padding (compact), gutters on mobile. */
+  --space-5: 24px; /* Card padding, grid gaps. */
+  --space-6: 32px; /* Between blocks within a section. */
+  --space-7: 48px; /* Header to content. */
+  --space-8: 64px; /* Section padding on mobile. */
+  --space-9: 96px; /* Section padding on desktop. */
+  --space-10: 128px; /* Hero breathing room. */
+  --space-11: 160px; /* Between major chapters. */
+  --container: 1280px; /* Max content width. */
+  --container-text: 640px; /* Long-form measure. */
+  --radius-none: 0px; /* Photographs and colour blocks: architectural, square-cut like the brand book. */
+  --radius-sm: 2px; /* Buttons, fields, cards. Barely softened. */
+  --radius-md: 4px; /* Popovers and drawers. */
+  --radius-pill: 999px; /* Availability badges only. */
+  --font-display: "Cormorant Garamond", "Alvarosa", Georgia, serif;
+  --font-sans: "Montserrat", "Texta", system-ui, sans-serif;
+  --text-display-xl: 300 80px/84px var(--font-display); /* Hero headline, one per page. */
+  --text-display-l: 300 56px/62px var(--font-display); /* Section headline. */
+  --text-display-m: 400 40px/46px var(--font-display); /* Sub-section and card-group headline. */
+  --text-display-s: 400 28px/34px var(--font-display); /* House-type names, card titles, stat figures. */
+  --text-title-caps: 400 22px/28px var(--font-display); /* Uppercase chapter titles, as the brand book sets them. */
+  --text-lead: 300 19px/30px var(--font-sans); /* Intro paragraph under a headline. */
+  --text-body: 400 16px/26px var(--font-sans); /* Running text. Measure 64ch. */
+  --text-small: 400 14px/22px var(--font-sans); /* Facts, captions, form help. */
+  --text-eyebrow: 500 12px/16px var(--font-sans); /* Uppercase orientation label above headlines. */
+  --text-label: 600 13px/16px var(--font-sans); /* Buttons and nav, uppercase. */
+  --text-figure: 500 20px/26px var(--font-sans); /* Areas and numbers in the proof voice. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 84px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+.display-l {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 62px;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.display-m {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.display-s {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title-caps {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.figure {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
