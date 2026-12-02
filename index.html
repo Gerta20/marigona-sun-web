@@ -684,6 +684,9 @@ a.ms-link,.ms-link{color:#7A5246}
 .endq h2{font-size:clamp(28px,2.8vw,40px);line-height:1.15;margin:0}
 .endq p{margin:0;font-size:15px;color:#6E6863}
 .endq-btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 28px;margin-top:14px}
+.belong-ph img{aspect-ratio:4/5}
+.belong-ph figcaption{margin-top:12px;font:500 10px/1 var(--font-sans);letter-spacing:.3em;text-transform:uppercase;color:#8A7F78}
+@media(max-width:900px){.belong-ph img{aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -723,6 +726,8 @@ const T = {
   'hero.alt': ['Pamje nga ajri e lagjes Marigona Sun me liqenin dhe kodrat', 'Aerial view of Marigona Sun with the lake and hills', 'Luftbild von Marigona Sun mit See und Hügeln'],
   'g.prev': ['Më parë', 'Previous', 'Zurück'],
   'g.next': ['Më tej', 'Next', 'Weiter'],
+  'bl.cons': ['Ndërtimi, në vazhdim.', 'Construction, under way.', 'Der Bau schreitet voran.'],
+  'bl.consAlt': ['Kantieri i Marigona Sun në agim, mbi mjegull, me malet pas', 'The Marigona Sun site at dawn above the fog, with the mountains behind', 'Die Baustelle von Marigona Sun im Morgengrauen über dem Nebel, mit Bergen dahinter'],
   'm.lag': ['Lagjja', 'The neighbourhood', 'Das Viertel'],
   'm.introTitle': ['Jo vetëm një vendbanim, por një stil jetese.', 'Not just a place to live, a way of living.', 'Nicht nur ein Wohnort, eine Lebensweise.'],
   'm.introP': ['Një lagje e mbyllur në kodrat e Prishtinës: dritë, ajër dhe qetësi.', 'A gated neighbourhood in the hills of Prishtina: light, air and calm.', 'Ein geschlossenes Viertel in den Hügeln von Prishtina: Licht, Luft und Ruhe.'],
@@ -914,7 +919,7 @@ const HOUSES = [
   { id: 'solara', name: 'Solara', min: 331, max: 387, img: 'img/h-solara.jpg', pos: '50% 60%', gal: ['img/g/solara-1.jpg', 'img/g/solara-2.jpg', 'img/g/solara-3.jpg', 'img/g/solara-4.jpg'], own: true, line: ['Xhama të lartë që mbledhin dritën e mbrëmjes.', 'Tall glass that gathers the evening light.', 'Hohe Fenster, die das Abendlicht sammeln.'] },
   { id: 'sunniva', name: 'Sunniva', min: 594, max: 695, img: 'img/h-sunniva.jpg', pos: '50% 60%', gal: ['img/g/sunniva-1.jpg', 'img/g/sunniva-2.jpg', 'img/g/sunniva-3.jpg', 'img/g/sunniva-4.jpg', 'img/evening-living.jpg'], own: true, line: ['Volume të pastra, të hapura nga drita.', 'Clean volumes, opened to the light.', 'Klare Volumen, offen zum Licht.'] },
   { id: 'aelia', name: 'Aelia', min: 536, max: 547, img: 'img/h-aelia.jpg', pos: '50% 55%', gal: ['img/g/aelia-1.jpg', 'img/g/aelia-2.jpg', 'img/g/aelia-3.jpg', 'img/g/aelia-4.jpg', 'img/g/aelia-5.jpg'], own: true, line: ['Tarraca të gjelbra mbi një kopsht privat.', 'Green terraces above a private garden.', 'Grüne Terrassen über einem privaten Garten.'] },
-  { id: 'ravi', name: 'Ravi', min: 724, max: 870, img: 'img/h-ravi.jpg', pos: '50% 60%', gal: ['img/pool-dusk.jpg', 'img/living-3.jpg', 'img/terrace-evening.jpg'], line: ['Shtëpia më e madhe, për familje që rriten.', 'The largest house, for families that grow.', 'Das größte Haus, für Familien, die wachsen.'] },
+  { id: 'ravi', name: 'Ravi', min: 724, max: 870, img: 'img/h-ravi.jpg', pos: '50% 62%', own: true, gal: ['img/g/ravi-1.jpg', 'img/g/ravi-2.jpg', 'img/g/ravi-3.jpg', 'img/g/ravi-4.jpg', 'img/g/ravi-5.jpg', 'img/g/ravi-6.jpg'], line: ['Shtëpia më e madhe, për familje që rriten.', 'The largest house, for families that grow.', 'Das größte Haus, für Familien, die wachsen.'] },
   { id: 'kalinda', name: 'Kalinda', min: 366, max: 501, img: 'img/h-kalinda.jpg', pos: '50% 45%', gal: ['img/g/kalinda-1.jpg', 'img/g/kalinda-2.jpg', 'img/g/kalinda-3.jpg', 'img/g/kalinda-5.jpg', 'img/g/kalinda-6.jpg'], own: true, line: ['Fasadë guri dhe dritare që ngjiten drejt qiellit.', 'A stone façade and windows that rise to the sky.', 'Steinfassade und Fenster, die zum Himmel steigen.'] },
   { id: 'solene', name: 'Solene', min: 318, max: 384, img: 'img/h-solene.jpg', pos: '50% 55%', gal: ['img/g/solene-1.jpg', 'img/g/solene-2.jpg', 'img/g/solene-3.jpg', 'img/g/solene-4.jpg', 'img/g/solene-5.jpg'], own: true, line: ['Pishinë e ngritur mes gjelbërimit.', 'A raised pool set in greenery.', 'Ein erhöhter Pool im Grün.'] }
 ];
@@ -1262,11 +1267,11 @@ function Drawer({ kind, house, onClose }) {
 /* ---------- pages ---------- */
 const SLIDES = [
   ['img/hero-lux.jpg', '50% 72%'],
-  ['img/h-solene.jpg', '50% 62%'],
-  ['img/pool-dusk-wide.jpg', '50% 60%'],
-  ['img/h-cyra.jpg', '50% 55%'],
-  ['img/villa-dusk.jpg', '50% 62%'],
-  ['img/evening-living.jpg', '50% 55%']
+  ['img/hs-kalinda-pool.jpg', '50% 60%'],
+  ['img/hs-sunniva-living.jpg', '50% 55%'],
+  ['img/hs-ravi-night.jpg', '50% 62%'],
+  ['img/hs-sunniva-dusk.jpg', '50% 60%'],
+  ['img/hs-kalinda-living.jpg', '50% 55%']
 ];
 function HeroSlides() {
   const [i, setI] = useState(0);
@@ -1343,7 +1348,7 @@ function Belong({ ui }) {
       h('div', { className: 'btns' },
         h(M.Button, { variant: 'primary', size: 'lg', onClick: () => ui.visit() }, t('bl.talk')),
         h(M.Button, { variant: 'ghost', size: 'lg', href: '#kontakt' }, t('cta.contact')))),
-    h('figure', { className: 'belong-ph' }, h(Img, { src: 'img/street-sunset.jpg', alt: tr(DAY[3].alt), style: { objectPosition: '50% 62%' } }))));
+    h('figure', { className: 'belong-ph' }, h(Img, { src: 'img/construction.jpg', alt: t('bl.consAlt'), style: { objectPosition: '50% 48%' } }), h('figcaption', null, t('bl.cons')))));
 }
 
 const PetalLines = () => h('svg', { className: 'foot-lines', viewBox: '-500 -500 1000 1000', 'aria-hidden': 'true' },
