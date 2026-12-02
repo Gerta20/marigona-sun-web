@@ -817,7 +817,7 @@ const T = {
   'cta.visitShort': ['Rezervo vizitë', 'Book a visit', 'Besuch buchen'],
   'cta.cat': ['Shkarko katalogun', 'Download the catalogue', 'Katalog herunterladen'],
   'cta.catShort': ['Katalogu', 'Catalogue', 'Katalog'],
-  'msg.wa': ['Përshëndetje, jam i/e interesuar për Marigona Sun dhe do të doja më shumë informacion.', 'Hello, I am interested in Marigona Sun and would like more information.', 'Hallo, ich interessiere mich für Marigona Sun und hätte gerne mehr Informationen.'],
+  'msg.wa': ['Përshëndetje, jam i interesuar për Marigona Sun dhe do të doja më shumë informata rreth projektit.', 'Hello, I am interested in Marigona Sun and would like more information about the project.', 'Hallo, ich interessiere mich für Marigona Sun und hätte gerne mehr Informationen zum Projekt.'],
   'fm.notes': ['Shënime (opsionale)', 'Notes (optional)', 'Notizen (optional)'],
   'cta.contact': ['Na kontaktoni', 'Contact us', 'Kontakt aufnehmen'],
   'cta.houses': ['Shiko shtëpitë', 'See the houses', 'Häuser ansehen'],
@@ -1309,7 +1309,7 @@ function VisitForm({ house, idp }) {
   return h('form', { className: 'fstack', onSubmit: submit, noValidate: true },
     h(M.Input, { id: id('name'), label: t('fm.name'), autoComplete: 'name', value: v.name, onChange: set('name'), error: err.name }),
     h(M.Input, { id: id('phone'), label: t('fm.phone'), type: 'tel', autoComplete: 'tel', placeholder: '+383', value: v.phone, onChange: set('phone'), error: err.phone }),
-    h(M.Input, { id: id('email'), label: t('fm.emailOpt'), type: 'email', autoComplete: 'email', value: v.email, onChange: set('email') }),
+    h(M.Input, { id: id('email'), label: t('fm.email'), type: 'email', autoComplete: 'email', value: v.email, onChange: set('email') }),
     h('div', { className: 'ms-field' }, h('label', { htmlFor: id('msg') }, t('fm.notes')), h('textarea', { id: id('msg'), value: v.msg, onChange: set('msg') })),
     h(M.Button, { variant: 'primary', type: 'submit', style: { justifyContent: 'center' } }, t('fm.next')),
     h('p', { className: 'note' }, t('consent')));
