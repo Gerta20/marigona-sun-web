@@ -775,6 +775,18 @@ a.ms-link,.ms-link{color:#7A5246}
 @media(max-width:900px){.foot2-top{grid-template-columns:minmax(0,1fr)}.foot2-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.foot2-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
 .foot2-btn{width:auto!important;align-self:flex-start;justify-content:center}
+/* centred modal instead of side drawer */
+.ovl{background:rgba(23,18,15,.55)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.drawer{top:50%!important;left:50%;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(620px,calc(100% - 32px))!important;max-height:min(86vh,820px);border-radius:4px!important;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:mIn 380ms cubic-bezier(.2,.7,.2,1)!important;overflow:hidden}
+@keyframes mIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.dr-head{background:#fff;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line)}
+.dr-head h2{font-size:clamp(24px,2.4vw,30px);margin:0}
+.dr-head p{display:none}
+.dr-body{padding:24px 28px 28px;background:#fff}
+.dr-body .ms-field input,.dr-body .ms-field textarea,.dr-body .ms-field select{border-radius:4px;background:#fff}
+@media(max-width:600px){.drawer{max-height:90vh}.dr-head,.dr-body{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.drawer{animation:none!important}}
+.drawer:focus{outline:none}
 </style>
 </head>
 <body>
@@ -789,7 +801,7 @@ const { useState, useEffect, useRef } = R;
 Object.assign(M.LOGO, { lockupBlack: 'img/logo-black.png', lockupWhite: 'img/logo-white.png', markWhite: 'img/mark-white.png' });
 
 const WA = '38348226111', MAIL = 'belong@marigonasun.com', CATALOGUE = 'https://marigonasun.com/subscribe/';
-const WA_LINK = () => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t('msg.contact'));
+const WA_LINK = () => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t('msg.wa'));
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=Marigona+Sun+Prishtina';
 const LANGS = ['sq', 'en', 'de'];
 let LI = 0;
@@ -805,6 +817,7 @@ const T = {
   'cta.visitShort': ['Rezervo vizitë', 'Book a visit', 'Besuch buchen'],
   'cta.cat': ['Shkarko katalogun', 'Download the catalogue', 'Katalog herunterladen'],
   'cta.catShort': ['Katalogu', 'Catalogue', 'Katalog'],
+  'msg.wa': ['Përshëndetje, jam i/e interesuar për Marigona Sun dhe do të doja më shumë informacion.', 'Hello, I am interested in Marigona Sun and would like more information.', 'Hallo, ich interessiere mich für Marigona Sun und hätte gerne mehr Informationen.'],
   'fm.notes': ['Shënime (opsionale)', 'Notes (optional)', 'Notizen (optional)'],
   'cta.contact': ['Na kontaktoni', 'Contact us', 'Kontakt aufnehmen'],
   'cta.houses': ['Shiko shtëpitë', 'See the houses', 'Häuser ansehen'],
@@ -1332,7 +1345,7 @@ function Drawer({ kind, house, onClose }) {
   useEffect(() => {
     const k = e => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', k); document.body.style.overflow = 'hidden';
-    const f = ref.current && ref.current.querySelector('input:not([type=radio]),button'); if (f) f.focus();
+    const f = ref.current && (ref.current.querySelector('.dr-body input:not([type=radio])') || ref.current.querySelector('button')); if (f && window.innerWidth > 700) f.focus(); else if (ref.current) { ref.current.setAttribute('tabindex', '-1'); ref.current.focus(); }
     return () => { document.removeEventListener('keydown', k); document.body.style.overflow = ''; };
   }, []);
   const visit = kind === 'visit';
