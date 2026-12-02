@@ -925,7 +925,7 @@ const T = {
   'fm.name': ['Emri dhe mbiemri', 'Full name', 'Vor- und Nachname'],
   'fm.phone': ['Telefoni', 'Phone', 'Telefon'],
   'fm.email': ['Email', 'Email', 'E-Mail'],
-  'fm.emailOpt': ['Email (opsionale)', 'Email (optional)', 'E-Mail (optional)'],
+  'fm.emailOpt': ['Email', 'Email', 'E-Mail'],
   'fm.house': ['Shtëpia që ju intereson', 'House you are interested in', 'Haus, das Sie interessiert'],
   'fm.any': ['Ende nuk e di', 'Not sure yet', 'Noch unsicher'],
   'fm.mode': ['Mënyra e takimit', 'Type of meeting', 'Art des Termins'],
@@ -1486,7 +1486,7 @@ function Footer({ ui }) {
   const cols = [
     [t('ft.c1'), [[t('nav.home'), '#home'], [t('nav.life'), '#jeta'], [t('nav.loc'), '#lokacioni']]],
     [t('ft.c2'), [[t('ft.find'), '#shtepite']]],
-    [t('ft.c3'), [[t('ft.visit'), null, ui.visit], [t('cta.catShort'), null, ui.cat], [t('nav.contact'), '#kontakt']]]
+    [t('ft.c3'), [[t('ft.visit'), null, ui.visit], [t('cta.catShort'), null, ui.cat]]]
   ];
   return h('footer', { className: 'foot2' },
 
@@ -1740,11 +1740,11 @@ function App() {
     if (href === '#' || href.startsWith('/')) {
       e.preventDefault();
       if (txt === 'Katalogu') ui.cat(); else if (txt === 'Rezervo një vizitë') ui.visit();
-      else location.hash = txt === 'Shtëpitë' ? 'shtepite' : (txt === 'Masterplani' || txt === 'Finesat e lagjes') ? 'jeta' : 'kontakt';
+      else location.hash = txt === 'Shtëpitë' ? 'shtepite' : (txt === 'Masterplani' || txt === 'Finesat e lagjes') ? 'jeta' : 'home';
     }
   };
   const Lang = () => h('div', { className: 'lang', role: 'group', 'aria-label': 'Gjuha / Language / Sprache' }, LANGS.map((l, i) => h('button', { key: l, 'aria-pressed': lang === i, onClick: () => setLang(i) }, l.toUpperCase())));
-  const page = route === 'home' ? h(Home, { ui }) : route === 'shtepite' ? h(HousesPage, { ui }) : route === 'jeta' ? h(LifePage, { ui }) : route === 'lokacioni' ? h(LocationPage, { ui }) : route === 'kontakt' ? h(ContactPage, null) : route === 'cookies' ? h(CookiePage, { ui }) : h(HousePage, { id: route, ui, key: route });
+  const page = route === 'home' ? h(Home, { ui }) : route === 'shtepite' ? h(HousesPage, { ui }) : route === 'jeta' ? h(LifePage, { ui }) : route === 'lokacioni' ? h(LocationPage, { ui }) : route === 'kontakt' ? h(Home, { ui }) : route === 'cookies' ? h(CookiePage, { ui }) : h(HousePage, { id: route, ui, key: route });
   return h(R.Fragment, null,
     h('div', { className: 'navwrap', onClickCapture: navClick },
       h(M.SiteNav, { links, current: t(curKey), scrolled: scrolled && !transparent, variant: transparent ? 'transparent' : 'solid', cta: t('cta.visitShort') })),
