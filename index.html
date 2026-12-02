@@ -740,6 +740,41 @@ a.ms-link,.ms-link{color:#7A5246}
 .loch h2.loch-eb{margin:0;font:500 10px/1 var(--font-sans);letter-spacing:.36em;text-transform:uppercase;color:#8A5F52}
 .loch-btns{flex-direction:column;gap:18px;margin-top:6px}
 .loch-btns .locs-link{align-self:flex-start}
+/* ===== smaller buttons everywhere ===== */
+.ms-btn{font-weight:500;letter-spacing:.24em}
+.ms-btn-lg,.ms-btn-md{height:44px;padding:0 22px;font-size:10px}
+.ms-btn-sm{height:36px;padding:0 16px;font-size:10px}
+.ms-nav .ms-btn{height:38px;padding:0 18px;font-size:10px}
+.belong .ms-btn-lg{height:44px;padding:0 22px}
+.mmenu .ms-btn,.mmenu .ms-btn-lg{height:44px}
+/* ===== simpler footer ===== */
+.foot2{padding:clamp(56px,6vw,88px) 0 0}
+.foot2>svg,.foot2 .petal-lines,.foot2-lines{display:none}
+.foot2-top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.foot2-name{gap:14px}
+.foot2-mark{width:28px}
+.foot2-name .foot2-big{font-size:clamp(26px,2.4vw,34px);font-weight:300}
+.foot2-contact{gap:14px 32px;margin-top:28px}
+.foot2-btn{height:40px;padding:0 20px;background:transparent;color:var(--ivory);border:1px solid rgba(244,234,223,.4);font-size:10px;letter-spacing:.26em}
+.foot2-btn:hover{background:var(--ivory);color:var(--lux-ink)}
+.foot2-contact>div{gap:6px}
+.foot2-contact>div a{font-size:14px;color:#D9CFC7}
+.foot2-cols h3{font-size:10px;margin-bottom:16px;color:#B89A80}
+.foot2-cols ul{gap:10px}
+.foot2-cols a{font-size:14px;color:#D9CFC7}
+.foot2-cols a:hover{color:#fff;border-color:transparent}
+.foot2-base{margin-top:clamp(40px,5vw,64px);padding:20px 0 24px;font-size:12px}
+.foot2-base,.foot2-base a{color:#8F8580}
+/* ===== smaller, quieter facts ===== */
+.stats-band{padding:clamp(26px,3vw,40px) 0}
+.stats-band .stats5{max-width:960px;margin:0 auto}
+.stats-band .stats5>*{border-left:0!important;border-top:0!important;gap:8px}
+.stats-band .ms-stat-fig{font-size:clamp(22px,2vw,28px)}
+.stats-band .ms-stat-label{font-size:9px;letter-spacing:.24em}
+@media(max-width:700px){.stats-band .stats5>*{padding:14px 8px}}
+@media(max-width:900px){.foot2-top{grid-template-columns:minmax(0,1fr)}.foot2-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.foot2-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+.foot2-btn{width:auto!important;align-self:flex-start;justify-content:center}
 </style>
 </head>
 <body>
@@ -1396,8 +1431,8 @@ function Home({ ui }) {
           h('p', { className: 'desc-p' }, t('m.introP2'))),
         h('div', { className: 'desc-ph' },
           h('figure', { className: 'd1' }, h(Img, { src: 'img/aerial.jpg', alt: t('hero.alt'), style: { objectPosition: '50% 40%' } })),
-          h('figure', { className: 'd2' }, h(Img, { src: 'img/street-sunset.jpg', alt: tr(DAY[3].alt), style: { objectPosition: '50% 60%' } })),
-          h('figure', { className: 'd3' }, h(Img, { src: 'img/gym.jpg', alt: tr(DAY[1].alt) })))),
+          h('figure', { className: 'd2' }, h(Img, { src: 'img/lag-sunniva.jpg', alt: 'Sunniva · Marigona Sun', style: { objectPosition: '55% 55%' } })),
+          h('figure', { className: 'd3' }, h(Img, { src: 'img/pool-dusk-wide.jpg', alt: t('lux.alt'), style: { objectPosition: '62% 60%' } })))),
       h(Feats, null))),
     h(HouseCards, { strip: true }),
     h(LocHome, null),
@@ -1427,7 +1462,7 @@ function Footer({ ui }) {
     [t('ft.c3'), [[t('ft.visit'), null, ui.visit], [t('cta.catShort'), null, ui.cat], [t('nav.contact'), '#kontakt']]]
   ];
   return h('footer', { className: 'foot2' },
-    h(PetalLines),
+
     h('div', { className: 'wrap foot2-in' },
       h('div', { className: 'foot2-top' },
         h('div', { className: 'foot2-brand' },
