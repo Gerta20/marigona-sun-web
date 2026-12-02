@@ -549,7 +549,7 @@ p,.desc-p,.line,.join-p{font-size:16px;line-height:1.9;font-weight:300}
 .loc2-btn:hover{background:#3A3B38;color:#fff}
 .pin-t small{color:#6E6863}
 /* ===== richer palette ===== */
-:root{
+:root,[data-theme="light"]{
   --canvas:#F7F0E8;
   --canvas-blush:#F2E4DA;
   --blush:#DDB2A1;
@@ -572,6 +572,15 @@ body,#app,#app>div{background:var(--canvas)}
 .ms-btn-primary:hover{background:#3A2A22;border-color:#3A2A22}
 .ms-eyebrow{color:#8A5F52}
 a.ms-link,.ms-link{color:#7A5246}
+/* Bëhuni pjesë: smaller */
+.belong{padding:clamp(64px,7vw,112px) 0;background:#F7F0E8}
+.belong-in{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);max-width:1080px;margin:0 auto}
+.belong-tx{gap:var(--space-4)}
+.belong h2{font-size:clamp(30px,3vw,44px);line-height:1.12;letter-spacing:-.01em}
+.belong .desc-p{font-size:15px;max-width:460px}
+.belong-ph img{aspect-ratio:5/4}
+.belong .ms-btn-lg{height:48px;padding:0 24px}
+@media(max-width:900px){.belong-in{grid-template-columns:minmax(0,1fr)}.belong-ph img{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
