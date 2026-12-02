@@ -825,6 +825,21 @@ body,#app,#app>div{background:var(--canvas)}
 .hp-cta .ms-btn{min-height:38px;padding:0 18px;font-size:11px}
 .hp-link{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink,#1B1D1A);background:none;border:0;padding:4px 0;border-bottom:1px solid currentColor;cursor:pointer}
 .hp-link:hover{opacity:.7}
+
+/* brand display font (Alvarosa, from marigonasun.com) */
+@font-face{font-family:'Alvarosa';src:url('fonts/alvarosa.woff2') format('woff2'),url('fonts/alvarosa.woff') format('woff');font-display:swap}
+:root,[data-theme="light"],[data-theme="dark"]{--font-display:'Alvarosa','Cormorant Garamond',Georgia,serif}
+/* house page: plain, name + one line + quiet links */
+.page.hp-plain{background:var(--canvas);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(40px,6vw,110px)}
+.hp-in{max-width:440px}
+.hp-name{font-family:var(--font-display);font-weight:400;font-size:clamp(48px,5.2vw,84px);line-height:1;margin:0;color:var(--ink);letter-spacing:0}
+.hp-line{margin:22px 0 0;font-size:15px;line-height:1.8;font-weight:300;color:#5A524D;max-width:380px}
+.hp-acts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px}
+.hp-act{background:none;border:0;padding:0 0 5px;border-bottom:1px solid currentColor;font:500 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.hp-act+.hp-act{color:var(--taupe)}
+.hp-act:hover{opacity:.65}
+.hp-act:focus-visible{outline:2px solid var(--focus,#85625C);outline-offset:4px}
+@media(max-width:900px){.page.hp-plain{padding:40px 24px 48px}}
 </style>
 </head>
 <body>
@@ -1059,13 +1074,13 @@ const t = (k, v) => { let s = (T[k] || [k])[LI] ?? T[k][0]; if (v) for (const x 
 const tr = a => a[LI] ?? a[0];
 
 const HOUSES = [
-  { id: 'cyra', name: 'Cyra', min: 446, max: 662, img: 'img/h-cyra.jpg', pos: '60% 50%', gal: ['img/g/cyra-1.jpg', 'img/g/cyra-2.jpg', 'img/g/cyra-3.jpg', 'img/g/cyra-4.jpg', 'img/g/cyra-5.jpg'], own: true, line: ['Gur, dru dhe një tarracë mbi pishinë.', 'Stone, timber and a terrace above the pool.', 'Stein, Holz und eine Terrasse über dem Pool.'] },
-  { id: 'solara', name: 'Solara', min: 331, max: 387, img: 'img/h-solara.jpg', pos: '50% 50%', gal: ['img/g/solara-2.jpg', 'img/g/solara-5.jpg', 'img/g/solara-3.jpg', 'img/g/solara-4.jpg'], own: true, line: ['Xhama të lartë që mbledhin dritën e mbrëmjes.', 'Tall glass that gathers the evening light.', 'Hohe Fenster, die das Abendlicht sammeln.'] },
-  { id: 'sunniva', name: 'Sunniva', min: 594, max: 695, img: 'img/h-sunniva.jpg', pos: '50% 60%', gal: ['img/g/sunniva-1.jpg', 'img/g/sunniva-2.jpg', 'img/g/sunniva-3.jpg', 'img/g/sunniva-4.jpg', 'img/evening-living.jpg'], own: true, line: ['Volume të pastra, të hapura nga drita.', 'Clean volumes, opened to the light.', 'Klare Volumen, offen zum Licht.'] },
-  { id: 'aelia', name: 'Aelia', min: 536, max: 547, img: 'img/h-aelia.jpg', pos: '50% 55%', gal: ['img/g/aelia-1.jpg', 'img/g/aelia-2.jpg', 'img/g/aelia-3.jpg', 'img/g/aelia-4.jpg', 'img/g/aelia-5.jpg'], own: true, line: ['Tarraca të gjelbra mbi një kopsht privat.', 'Green terraces above a private garden.', 'Grüne Terrassen über einem privaten Garten.'] },
-  { id: 'ravi', name: 'Ravi', min: 724, max: 870, img: 'img/h-ravi.jpg', pos: '50% 62%', own: true, gal: ['img/g/ravi-1.jpg', 'img/g/ravi-2.jpg', 'img/g/ravi-3.jpg', 'img/g/ravi-4.jpg', 'img/g/ravi-5.jpg', 'img/g/ravi-6.jpg'], line: ['Shtëpia më e madhe, për familje që rriten.', 'The largest house, for families that grow.', 'Das größte Haus, für Familien, die wachsen.'] },
-  { id: 'kalinda', name: 'Kalinda', min: 366, max: 501, img: 'img/h-kalinda.jpg', pos: '52% 50%', gal: ['img/g/kalinda-2.jpg', 'img/g/kalinda-4.jpg', 'img/g/kalinda-3.jpg', 'img/g/kalinda-5.jpg', 'img/g/kalinda-6.jpg'], own: true, line: ['Fasadë guri dhe dritare që ngjiten drejt qiellit.', 'A stone façade and windows that rise to the sky.', 'Steinfassade und Fenster, die zum Himmel steigen.'] },
-  { id: 'solene', name: 'Solene', min: 318, max: 384, img: 'img/h-solene.jpg', pos: '50% 50%', gal: ['img/g/solene-3.jpg', 'img/g/solene-1.jpg', 'img/g/solene-4.jpg', 'img/g/solene-5.jpg'], own: true, line: ['Pishinë e ngritur mes gjelbërimit.', 'A raised pool set in greenery.', 'Ein erhöhter Pool im Grün.'] }
+  { id: 'cyra', name: 'Cyra', min: 446, max: 662, img: 'img/h-cyra.jpg', pos: '60% 50%', gal: ['img/g/cyra-1.jpg', 'img/g/cyra-2.jpg', 'img/g/cyra-3.jpg', 'img/g/cyra-4.jpg', 'img/g/cyra-5.jpg'], own: true, line: ['E projektuar në tre nivele, me galeri të mëdha drite që lidhin katet mes vete.', 'Designed over three levels, with tall light galleries linking the floors.', 'Auf drei Ebenen geplant, mit hohen Lichtgalerien, die die Etagen verbinden.'] },
+  { id: 'solara', name: 'Solara', min: 331, max: 387, img: 'img/h-solara.jpg', pos: '50% 50%', gal: ['img/g/solara-2.jpg', 'img/g/solara-5.jpg', 'img/g/solara-3.jpg', 'img/g/solara-4.jpg'], own: true, line: ['Me kulm të gjelbër, dritë natyrale edhe në nën-nivel dhe mundësi për pishinë private.', 'A green roof, daylight even on the lower level, and room for a private pool.', 'Ein grünes Dach, Tageslicht auch im Untergeschoss und Platz für einen privaten Pool.'] },
+  { id: 'sunniva', name: 'Sunniva', min: 594, max: 695, img: 'img/h-sunniva.jpg', pos: '50% 60%', gal: ['img/g/sunniva-1.jpg', 'img/g/sunniva-2.jpg', 'img/g/sunniva-3.jpg', 'img/g/sunniva-4.jpg', 'img/evening-living.jpg'], own: true, line: ['Tri nivele të mbushura me dritë natyrale, ku brenda dhe jashtë shkrihen në një.', 'Three levels filled with daylight, where inside and outside become one.', 'Drei lichtdurchflutete Ebenen, auf denen Innen und Außen verschmelzen.'] },
+  { id: 'aelia', name: 'Aelia', min: 536, max: 547, img: 'img/h-aelia.jpg', pos: '50% 55%', gal: ['img/g/aelia-1.jpg', 'img/g/aelia-2.jpg', 'img/g/aelia-3.jpg', 'img/g/aelia-4.jpg', 'img/g/aelia-5.jpg'], own: true, line: ['Diskrete dhe luksoze nën kulmin e gjelbër, e shtrirë horizontalisht në oborr.', 'Discreet and refined under a green roof, stretched out along its garden.', 'Diskret und luxuriös unter einem grünen Dach, ausgestreckt entlang des Gartens.'] },
+  { id: 'ravi', name: 'Ravi', min: 724, max: 870, img: 'img/h-ravi.jpg', pos: '50% 62%', own: true, gal: ['img/g/ravi-1.jpg', 'img/g/ravi-2.jpg', 'img/g/ravi-3.jpg', 'img/g/ravi-4.jpg', 'img/g/ravi-5.jpg', 'img/g/ravi-6.jpg'], line: ['Tri nivele ku drita sjell jetë në çdo hapësirë, me dhoma gjumi të bollshme.', 'Three levels where light brings every room to life, with generous bedrooms.', 'Drei Ebenen, auf denen Licht jeden Raum belebt, mit großzügigen Schlafzimmern.'] },
+  { id: 'kalinda', name: 'Kalinda', min: 366, max: 501, img: 'img/h-kalinda.jpg', pos: '52% 50%', gal: ['img/g/kalinda-2.jpg', 'img/g/kalinda-4.jpg', 'img/g/kalinda-3.jpg', 'img/g/kalinda-5.jpg', 'img/g/kalinda-6.jpg'], own: true, line: ['Katër nivele në pikën më të lartë, me pamje të hapur mbi Prishtinën.', 'Four levels at the highest point, with an open view over Prishtina.', 'Vier Ebenen am höchsten Punkt, mit freiem Blick über Prishtina.'] },
+  { id: 'solene', name: 'Solene', min: 318, max: 384, img: 'img/h-solene.jpg', pos: '50% 50%', gal: ['img/g/solene-3.jpg', 'img/g/solene-1.jpg', 'img/g/solene-4.jpg', 'img/g/solene-5.jpg'], own: true, line: ['Kompakte por dinamike, e shtrirë në oborre dhe pamje për t\'u shijuar.', 'Compact yet dynamic, opening onto gardens and views to enjoy.', 'Kompakt und doch dynamisch, offen zu Gärten und Ausblicken.'] }
 ];
 HOUSES.sort((a, b) => a.min - b.min);
 const HID = HOUSES.map(x => x.id);
@@ -1575,15 +1590,13 @@ function HousePage({ id, ui }) {
   return h(R.Fragment, null,
     h('section', { className: 'spread w46', 'aria-labelledby': 'hp-h' },
       h(Photo, { src: x.img, alt: x.name + ' · Marigona Sun', pos: x.pos, sig: true, eager: true }),
-      h('div', { className: 'page blush' },
-        h(Petal, null),
-        h('div', { className: 'run' }, h(M.Breadcrumbs, { items: [{ label: t('crumb.home'), href: '#home' }, { label: t('nav.houses'), href: '#shtepite' }, { label: x.name }] }), h('img', { src: 'img/mark-black.png', alt: '' })),
-        h('div', { className: 'foot rise' },
-          h('h1', { className: 'disp mega', id: 'hp-h' }, x.name),
-          h('div', null, h(M.AreaRange, { min: x.min, max: x.max })),
-          h('div', { className: 'hp-cta' },
-            h(M.Button, { variant: 'primary', size: 'sm', onClick: () => ui.visit(x.id) }, t('cta.visit')),
-            h(ActLink, { className: 'hp-link', onAct: () => ui.cat() }, t('cta.cat')))))),
+      h('div', { className: 'page hp-plain' },
+        h('div', { className: 'hp-in rise' },
+          h('h1', { className: 'hp-name', id: 'hp-h' }, x.name),
+          h('p', { className: 'hp-line' }, tr(x.line)),
+          h('div', { className: 'hp-acts' },
+            h('button', { type: 'button', className: 'hp-act', onClick: () => ui.visit(x.id) }, t('cta.visit')),
+            h('button', { type: 'button', className: 'hp-act', onClick: () => ui.cat() }, t('cta.cat')))))),
     h(Gallery, { x }),
     h('section', { className: 'band', 'aria-labelledby': 'ot-h', style: { paddingTop: 'var(--space-7)' } }, h('div', { className: 'wrap fstack', style: { gap: 'var(--space-4)' } },
       h(M.Eyebrow, null, h('span', { id: 'ot-h' }, t('h.others'))),
