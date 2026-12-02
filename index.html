@@ -581,6 +581,39 @@ a.ms-link,.ms-link{color:#7A5246}
 .belong-ph img{aspect-ratio:5/4}
 .belong .ms-btn-lg{height:48px;padding:0 24px}
 @media(max-width:900px){.belong-in{grid-template-columns:minmax(0,1fr)}.belong-ph img{aspect-ratio:16/10}}
+/* location: simple drawn map */
+.locs{background:var(--canvas);padding:clamp(64px,7vw,112px) 0;border-top:1px solid var(--line)}
+.locs-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;max-width:1080px;margin:0 auto}
+.locs-tx{display:flex;flex-direction:column;gap:var(--space-4)}
+.locs h2{font-size:clamp(30px,3vw,44px);line-height:1.12;letter-spacing:-.01em;margin:0}
+.locs .desc-p{font-size:15px;max-width:440px;margin:0}
+.locs-times{list-style:none;margin:8px 0 0;padding:0;max-width:440px;border-top:1px solid var(--line)}
+.locs-times li{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.locs-times span{font-family:var(--font-display);font-size:19px}
+.locs-times b{font-weight:400;font-size:13px;letter-spacing:.06em;color:#7A5246}
+.locs .note{margin:0;font-size:12px;color:#8A7F78}
+.locs-btns{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:8px}
+.locs-link{font:500 11px/1 var(--font-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:6px}
+.locs-link:hover{border-color:var(--ink)}
+.locs-link:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.locs-map{margin:0}
+.sunmap{display:block;width:100%;height:auto}
+.sm-bg{fill:#EFDDD2}
+.sm-contour ellipse{fill:none;stroke:#E2C7B8;stroke-width:1}
+.sm-city circle{fill:#E6CFC2}
+.sm-city rect{fill:#D3B3A3}
+.sm-park circle{fill:#C9A18F;opacity:.75}
+.sm-lake{fill:#B99B91;opacity:.55}
+.sm-road{fill:none;stroke:#1B1D1A;stroke-width:2;stroke-linecap:round}
+.sm-road-2{stroke-width:1.2;stroke-dasharray:4 6;opacity:.6}
+.sm-dot{fill:#1B1D1A}
+.sm-t{font-family:var(--font-display);font-size:18px;fill:#1B1D1A}
+.sm-lab{paint-order:stroke;stroke:#EFDDD2;stroke-width:4px;stroke-linejoin:round}
+.sm-s{font-family:var(--font-sans);font-size:11px;letter-spacing:.08em;fill:#7A5246}
+.sm-sun-halo{fill:rgba(23,18,15,.12)}
+.sm-sun-in{fill:#17120F}
+.sm-lab:last-child .sm-t{font-size:20px}
+@media(max-width:900px){.locs-in{grid-template-columns:minmax(0,1fr)}.locs-map{order:-1}}
 </style>
 </head>
 <body>
@@ -650,7 +683,13 @@ const T = {
   'feat.title': ['Gjithçka që e bën jetën të plotë.', 'Everything that makes life whole.', 'Alles, was das Leben vollständig macht.'],
   'loc.eyebrow': ['Lokacioni', 'Location', 'Lage'],
   'loc.title': ['Si të na gjeni.', 'How to find us.', 'So finden Sie uns.'],
-  'loc.lead': ['Në kodrat e Prishtinës, pranë Liqenit të Badovcit dhe Parkut të Gërmisë. Lagjja Marigona Hill është pika më e afërt e referimit.', 'In the hills of Prishtina, close to Lake Badovc and Gërmia Park. The Marigona Hill neighbourhood is the nearest reference point.', 'In den Hügeln von Prishtina, nahe dem Badovc-See und dem Gërmia-Park. Das Viertel Marigona Hill ist der nächste Orientierungspunkt.'],
+  'ls.title': ['Në kodrat e Prishtinës.', 'In the hills of Prishtina.', 'In den Hügeln von Prishtina.'],
+  'ls.p': ['801 m mbi nivelin e detit, mes Liqenit të Badovcit dhe Parkut të Gërmisë. Ajër i pastër, gjelbërim përreth dhe pamje mbi qytetin, vetëm pak minuta nga qendra.', '801 m above sea level, between Lake Badovc and Gërmia Park. Clean air, greenery all around and views over the city, only minutes from the centre.', '801 m über dem Meer, zwischen dem Badovc-See und dem Gërmia-Park. Frische Luft, Grün ringsum und Blick über die Stadt, nur wenige Minuten vom Zentrum.'],
+  'ls.times': ['Kohët me makinë', 'Driving times', 'Fahrzeiten'],
+  'ls.approx': ['Kohët me makinë janë të përafërta.', 'Driving times are approximate.', 'Fahrzeiten sind ungefähr.'],
+  'ls.visit': ['Rezervo një vizitë në showroom', 'Book a showroom visit', 'Showroom-Besuch buchen'],
+  'ls.mapAlt': ['Hartë e thjeshtë: Marigona Sun në 801 m, mes Prishtinës, Parkut të Gërmisë dhe Liqenit të Badovcit', 'Simple map: Marigona Sun at 801 m, between Prishtina, Gërmia Park and Lake Badovc', 'Einfache Karte: Marigona Sun auf 801 m, zwischen Prishtina, Gërmia-Park und Badovc-See'],
+  'loc.lead': ['Në kodrat e Prishtinës, pranë Liqenit të Badovcit dhe Parkut të Gërmisë.', 'In the hills of Prishtina, close to Lake Badovc and Gërmia Park.', 'In den Hügeln von Prishtina, nahe dem Badovc-See und dem Gërmia-Park.'],
   'loc.route': ['Rruga e shënuar në hartë kalon pranë Pallatit të Drejtësisë dhe Inspektoriatit të Policisë, deri te hyrja e Marigona Sun, ngjitur me Marigona Hill.', 'The marked route passes the Palace of Justice and the Police Inspectorate to the entrance of Marigona Sun, next to Marigona Hill.', 'Die markierte Route führt am Justizpalast und am Polizeiinspektorat vorbei bis zur Einfahrt von Marigona Sun, gleich neben Marigona Hill.'],
   'loc.more': ['Më shumë për lokacionin', 'More about the location', 'Mehr zur Lage'],
   'loc.mapAlt': ['Harta e rrugës deri te Marigona Sun', 'Map of the route to Marigona Sun', 'Karte der Route nach Marigona Sun'],
@@ -904,6 +943,55 @@ const num = i => String(i + 1).padStart(2, '0');
 
 const GEO = '42.6304206,21.2032546';
 const MAPS_PIN = 'https://www.google.com/maps/search/?api=1&query=' + GEO + '&query_place_id=ChIJ1-PyYO-ZVBMRdliQePAFYdM';
+const NEAR = [
+  { n: ['Liqeni i Badovcit', 'Lake Badovc', 'Badovc-See'], min: 7 },
+  { n: ['Pallati i Drejtësisë', 'Palace of Justice', 'Justizpalast'], min: 5 },
+  { n: ['Albi Mall', 'Albi Mall', 'Albi Mall'], min: 8 },
+  { n: ['QKUK', 'University Clinical Centre', 'Universitätsklinikum'], min: 10 },
+  { n: ['Parku i Gërmisë', 'Gërmia Park', 'Gërmia-Park'], min: 14 }
+];
+function SunMap() {
+  const lab = (x, y, txt, sub, anchor) => h('g', { className: 'sm-lab' },
+    h('text', { x, y, textAnchor: anchor || 'middle', className: 'sm-t' }, txt),
+    sub ? h('text', { x, y: y + 17, textAnchor: anchor || 'middle', className: 'sm-s' }, sub) : null);
+  const trees = [[300,64],[318,52],[336,66],[352,54],[330,84],[308,82],[348,80],[366,70],[290,78],[322,98],[344,98],[364,90]];
+  return h('svg', { className: 'sunmap', viewBox: '0 0 600 480', role: 'img', 'aria-label': t('ls.mapAlt') },
+    h('rect', { x: 0, y: 0, width: 600, height: 480, className: 'sm-bg' }),
+    h('g', { className: 'sm-contour' }, [0,1,2,3].map(i => h('ellipse', { key: i, cx: 350, cy: 270, rx: 70 + i * 46, ry: 44 + i * 30 }))),
+    h('g', { className: 'sm-city' },
+      h('circle', { cx: 150, cy: 125, r: 74 }),
+      Array.from({ length: 7 }, (_, r) => Array.from({ length: 7 }, (_, c) => {
+        const x = 108 + c * 14, y = 83 + r * 14; return Math.hypot(x - 150, y - 125) < 62 ? h('rect', { key: r + '-' + c, x, y, width: 6, height: 6 }) : null; }))),
+    h('g', { className: 'sm-park' }, trees.map((p, i) => h('circle', { key: i, cx: p[0], cy: p[1], r: 7 }))),
+    h('path', { className: 'sm-lake', d: 'M452 360 C478 338 520 344 538 366 C556 388 548 420 522 432 C500 442 478 430 470 414 C462 398 432 384 452 360 Z' }),
+    h('path', { className: 'sm-road', d: 'M150 125 C190 150 210 175 232 186 C262 202 300 230 337 262' }),
+    h('path', { className: 'sm-road sm-road-2', d: 'M337 262 C380 300 430 330 470 372' }),
+    h('path', { className: 'sm-road sm-road-2', d: 'M337 262 C335 200 330 140 328 104' }),
+    h('circle', { className: 'sm-dot', cx: 232, cy: 186, r: 4 }),
+    lab(150, 38, 'Prishtina'),
+    lab(420, 60, tr(['Parku i Gërmisë', 'Gërmia Park', 'Gërmia-Park']), '~14 min', 'start'),
+    lab(498, 462, tr(['Liqeni i Badovcit', 'Lake Badovc', 'Badovc-See']), '~7 min'),
+    lab(222, 214, tr(['Pallati i Drejtësisë', 'Palace of Justice', 'Justizpalast']), '~5 min', 'end'),
+    h('g', { className: 'sm-sun', transform: 'translate(337 262)' },
+      h('circle', { r: 30, className: 'sm-sun-halo' }),
+      h('circle', { r: 19, className: 'sm-sun-in' }),
+      h('image', { href: 'img/mark-white.png', x: -11, y: -11, width: 22, height: 22 })),
+    lab(380, 258, 'Marigona Sun', '801 m', 'start'));
+}
+function LocSimple({ ui }) {
+  return h('section', { className: 'locs', id: 'lokacioni-sec', 'aria-labelledby': 'ls-h' }, h('div', { className: 'wrap locs-in' },
+    h('div', { className: 'locs-tx' },
+      h(M.Eyebrow, null, t('loc.eyebrow')),
+      h('h2', { className: 'disp', id: 'ls-h' }, t('ls.title')),
+      h('p', { className: 'desc-p' }, t('ls.p')),
+      h('ul', { className: 'locs-times', 'aria-label': t('ls.times') }, NEAR.map((d, i) => h('li', { key: i }, h('span', null, tr(d.n)), h('b', null, '~' + d.min + ' min')))),
+      h('p', { className: 'note' }, t('ls.approx')),
+      h('div', { className: 'locs-btns' },
+        h(M.Button, { variant: 'primary', onClick: () => ui.visit() }, t('ls.visit')),
+        h('a', { className: 'locs-link', href: MAPS_PIN, target: '_blank', rel: 'noopener' }, t('loc.gm'), ' ↗'))),
+    h('figure', { className: 'locs-map' }, h(SunMap, null))));
+}
+
 function GMap() {
   return h('section', { className: 'loc2 gmap', 'aria-labelledby': 'lc-h' }, h('div', { className: 'wrap' },
     h('div', { className: 'loc2-top' },
@@ -1128,7 +1216,7 @@ function Home({ ui }) {
         h('figure', null, h(Img, { src: 'img/mp-road.jpg', alt: t('mp.c.road') }), h('figcaption', null, t('cap.closed')))),
       h('div', { className: 'life-feats' }, FEATS.map((f, i) => h(M.FeatureTile, { key: i, title: tr(f[0]) }, tr(f[1])))))),
     h(HouseIndex, { withTitle: true, title: t('types.title'), dark: true }),
-    h(LocationSpread, null),
+    h(LocSimple, { ui }),
     h(Belong, { ui }));
 }
 
@@ -1303,7 +1391,7 @@ function LocationPage({ ui }) {
   return h(R.Fragment, null,
     h(Mast, { crumb: t('nav.loc'), title: t('loc.title'), line: t('loc.lead') }),
     h('div', { style: { height: 'var(--space-6)' } }),
-    h(LocationSpread, { full: true }),
+    h(LocSimple, { ui }),
     h(EndSpread, { ui }));
 }
 
