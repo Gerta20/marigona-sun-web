@@ -707,6 +707,20 @@ a.ms-link,.ms-link{color:#7A5246}
 .mmenu .fstack{gap:10px}
 .mmenu .ms-btn,.mmenu .ms-btn-lg{height:46px;padding:0 20px;font-size:10px;letter-spacing:.26em;justify-content:center}
 .mmenu .note{font-size:12px;color:#8A7F78!important}
+/* life rows -> compact card grid */
+.lrows{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(32px,3vw,48px) clamp(16px,1.8vw,28px)}
+.lrow{display:flex;flex-direction:column;align-items:stretch;gap:18px;grid-column:span 2}
+.lrow:nth-child(-n+2){grid-column:span 3}
+.lrow:nth-child(even) .lrow-ph{order:0}
+.lrow-ph img{aspect-ratio:4/3}
+.lrow:nth-child(-n+2) .lrow-ph img{aspect-ratio:16/10}
+.lrow-tx{gap:8px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
+.lrow-n{grid-row:span 2;padding-top:6px}
+.lrow-tx h3{font-size:clamp(21px,1.7vw,26px);margin:0;line-height:1.2}
+.lrow-tx .desc-p{font-size:14px;line-height:1.6;margin:0;grid-column:2}
+#ln-h{font-size:clamp(30px,3vw,44px)}
+@media(max-width:900px){.lrows{grid-template-columns:repeat(2,minmax(0,1fr))}.lrow,.lrow:nth-child(-n+2){grid-column:span 1}.lrow:first-child{grid-column:span 2}}
+@media(max-width:560px){.lrows{grid-template-columns:minmax(0,1fr)}.lrow,.lrow:first-child{grid-column:auto}}
 </style>
 </head>
 <body>
