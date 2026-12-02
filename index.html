@@ -614,6 +614,16 @@ a.ms-link,.ms-link{color:#7A5246}
 .sm-sun-in{fill:#17120F}
 .sm-lab:last-child .sm-t{font-size:20px}
 @media(max-width:900px){.locs-in{grid-template-columns:minmax(0,1fr)}.locs-map{order:-1}}
+/* ===== minimal pass ===== */
+.mfeats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,64px);margin:clamp(40px,5vw,64px) 0 0;padding:0;border-top:1px solid var(--line)}
+.mfeats li{font-family:var(--font-display);font-size:clamp(19px,1.6vw,23px);padding:18px 0;border-bottom:1px solid var(--line)}
+.life-top{display:block;margin-bottom:clamp(32px,4vw,56px)}
+.desc .desc-p{max-width:420px}
+.belong{background:#EFE3D9}
+.foot2-brand{gap:28px}
+.foot2-mark{width:40px}
+.band{padding:clamp(72px,8vw,128px) 0}
+@media(max-width:700px){.mfeats{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -651,6 +661,12 @@ const T = {
   'hero.title': ['Përjeto luksin në lagjen e së ardhmes.', 'Experience luxury in the neighbourhood of the future.', 'Luxus erleben im Viertel der Zukunft.'],
   'hero.lead': ['157 shtëpi në 10 hektarë, 801 m mbi nivelin e detit, me pamje mbi Prishtinë, pranë Liqenit të Badovcit dhe Parkut të Gërmisë.', '157 houses on 10 hectares, 801 m above sea level, looking out over Prishtina, close to Lake Badovc and Gërmia Park.', '157 Häuser auf 10 Hektar, 801 m über dem Meer, mit Blick über Prishtina, nahe dem Badovc-See und dem Gërmia-Park.'],
   'hero.alt': ['Pamje nga ajri e lagjes Marigona Sun me liqenin dhe kodrat', 'Aerial view of Marigona Sun with the lake and hills', 'Luftbild von Marigona Sun mit See und Hügeln'],
+  'm.lag': ['Lagjja', 'The neighbourhood', 'Das Viertel'],
+  'm.introTitle': ['Jo vetëm një vendbanim, por një stil jetese.', 'Not just a place to live, a way of living.', 'Nicht nur ein Wohnort, eine Lebensweise.'],
+  'm.introP': ['Një lagje e mbyllur në kodrat e Prishtinës: dritë, ajër dhe qetësi.', 'A gated neighbourhood in the hills of Prishtina: light, air and calm.', 'Ein geschlossenes Viertel in den Hügeln von Prishtina: Licht, Luft und Ruhe.'],
+  'm.lifeTitle': ['Gjithçka brenda lagjes.', 'Everything within the neighbourhood.', 'Alles im Viertel.'],
+  'm.lifePage': ['Jeta në lagje.', 'Life in the neighbourhood.', 'Leben im Viertel.'],
+  'm.blP': ['Ekipi ynë ju udhëzon drejt shtëpisë së duhur.', 'Our team will guide you to the right house.', 'Unser Team begleitet Sie zum richtigen Haus.'],
   'intro.eyebrow': ['Lagjja e së ardhmes', 'The neighbourhood of the future', 'Das Viertel der Zukunft'],
   'intro.title': ['Marigona Sun nuk është vetëm një vendbanim, por një stil jetese.', 'Marigona Sun is not just a place to live. It is a way of living.', 'Marigona Sun ist nicht nur ein Wohnort, sondern ein Lebensstil.'],
   'intro.body': ['Një lagje e mbyllur në kodrat e Prishtinës, ku drita, ajri dhe hapësira janë luksi i përditshëm. Shtëpi me linja të pastra në gur dhe dru, rrugë të qeta dhe natyrë në çdo anë.', 'A gated neighbourhood in the hills of Prishtina, where light, air and space are everyday luxuries. Houses with clean lines in stone and timber, quiet streets and nature on every side.', 'Ein geschlossenes Wohnviertel in den Hügeln von Prishtina, in dem Licht, Luft und Raum alltäglicher Luxus sind. Häuser mit klaren Linien aus Stein und Holz, ruhige Straßen und Natur ringsum.'],
@@ -684,7 +700,7 @@ const T = {
   'loc.eyebrow': ['Lokacioni', 'Location', 'Lage'],
   'loc.title': ['Si të na gjeni.', 'How to find us.', 'So finden Sie uns.'],
   'ls.title': ['Në kodrat e Prishtinës.', 'In the hills of Prishtina.', 'In den Hügeln von Prishtina.'],
-  'ls.p': ['801 m mbi nivelin e detit, mes Liqenit të Badovcit dhe Parkut të Gërmisë. Ajër i pastër, gjelbërim përreth dhe pamje mbi qytetin, vetëm pak minuta nga qendra.', '801 m above sea level, between Lake Badovc and Gërmia Park. Clean air, greenery all around and views over the city, only minutes from the centre.', '801 m über dem Meer, zwischen dem Badovc-See und dem Gërmia-Park. Frische Luft, Grün ringsum und Blick über die Stadt, nur wenige Minuten vom Zentrum.'],
+  'ls.p': ['Mes liqenit dhe parkut, pak minuta nga qendra.', 'Between the lake and the park, minutes from the centre.', 'Zwischen See und Park, Minuten vom Zentrum.'],
   'ls.times': ['Kohët me makinë', 'Driving times', 'Fahrzeiten'],
   'ls.approx': ['Kohët me makinë janë të përafërta.', 'Driving times are approximate.', 'Fahrzeiten sind ungefähr.'],
   'ls.visit': ['Rezervo një vizitë në showroom', 'Book a showroom visit', 'Showroom-Besuch buchen'],
@@ -805,7 +821,7 @@ const T = {
   'fr.eb': ['Frymëzimi', 'The inspiration', 'Die Inspiration'],
   'fr.title': ['Lulja Dandelion.', 'The dandelion.', 'Der Löwenzahn.'],
   'fr.alt': ['Fara të lules Dandelion në dritën e mbrëmjes', 'Dandelion seeds in evening light', 'Pusteblumen im Abendlicht'],
-  'fr.p': ['Marigona Sun frymëzohet nga lulja Dandelion, koka e së cilës duket si dielli. Ajo kalon nëpër tri faza, dhe secila tregon diçka për jetën këtu.', 'Marigona Sun is inspired by the dandelion, a flower whose head looks like the sun. It goes through three stages, and each says something about life here.', 'Marigona Sun ist vom Löwenzahn inspiriert, dessen Blüte wie die Sonne aussieht. Er durchläuft drei Phasen, und jede erzählt etwas über das Leben hier.'],
+  'fr.p': ['Koka e saj duket si dielli. Tri faza, tri kuptime.', 'Its head looks like the sun. Three stages, three meanings.', 'Ihre Blüte sieht aus wie die Sonne. Drei Phasen, drei Bedeutungen.'],
   'v.title4': ['Katër vlera, një mënyrë jetese.', 'Four values, one way of living.', 'Vier Werte, eine Lebensweise.'],
   'ln.eb': ['Jeta, një nga një', 'Life, one by one', 'Das Leben, Schritt für Schritt'],
   'ln.title': ['Çfarë ju pret në Marigona Sun.', 'What awaits you at Marigona Sun.', 'Was Sie in Marigona Sun erwartet.'],
@@ -901,8 +917,7 @@ function HouseIndex({ withTitle, title, dark }) {
             h('img', { className: 'th', src: o.img, alt: '', loading: 'lazy' }),
             h('span', { className: 'nm' }, o.name), h('span', { className: 'ar' }, area(o)))))),
         h('div', { className: 'btns', style: { justifyContent: 'space-between' } },
-          h(M.TextLink, { href: '#shtepite', arrow: true }, t('sp.compare')),
-          h('span', { style: { fontSize: 14 } }, t('hs.help'))))));
+          h(M.TextLink, { href: '#shtepite', arrow: true }, t('sp.compare'))))));
 }
 
 function MasterplanSpread({ onVisit }) {
@@ -985,7 +1000,6 @@ function LocSimple({ ui }) {
       h('h2', { className: 'disp', id: 'ls-h' }, t('ls.title')),
       h('p', { className: 'desc-p' }, t('ls.p')),
       h('ul', { className: 'locs-times', 'aria-label': t('ls.times') }, NEAR.map((d, i) => h('li', { key: i }, h('span', null, tr(d.n)), h('b', null, '~' + d.min + ' min')))),
-      h('p', { className: 'note' }, t('ls.approx')),
       h('div', { className: 'locs-btns' },
         h(M.Button, { variant: 'primary', onClick: () => ui.visit() }, t('ls.visit')),
         h('a', { className: 'locs-link', href: MAPS_PIN, target: '_blank', rel: 'noopener' }, t('loc.gm'), ' ↗'))),
@@ -1188,33 +1202,29 @@ function Home({ ui }) {
       h('img', { className: 'lux-bg', src: 'img/hero-lux.jpg', alt: t('lux.alt') }),
       h('div', { className: 'lux-in wrap' },
         h('div', { className: 'lux-tx rise' },
-          h('span', { className: 'lux-eb' }, 'Marigona Sun'),
           h('h1', { className: 'disp', id: 'lux-h' }, t('lux.title'))),
         h('div', { className: 'lux-cta rise' }, h(M.Button, { variant: 'blush', size: 'lg', onClick: () => ui.visit() }, t('cta.visit'))))),
     h('section', { className: 'stats-band', 'aria-label': t('st.label') }, h('div', { className: 'wrap stats5' },
       h(M.StatFact, { value: '157', label: t('st.houses') }),
       h(M.StatFact, { value: '10', unit: 'ha', label: t('st.ha') }),
       h(M.StatFact, { value: '801', unit: 'm', label: t('st.alt') }),
-      h(M.StatFact, { value: '7', label: t('st.types7') }),
       h(M.StatFact, { value: '318–870', unit: 'm²', label: t('st.area') }))),
     h('section', { className: 'band', 'aria-labelledby': 'ds-h' }, h('div', { className: 'wrap desc' },
       h('div', { className: 'desc-tx' },
-        h(M.Eyebrow, null, t('intro.eyebrow')),
-        h('h2', { className: 'disp big', id: 'ds-h' }, t('intro.title')),
-        h('p', { className: 'desc-line' }, t('lag.line')),
-        h('p', { className: 'desc-p' }, t('desc.p'))),
+        h(M.Eyebrow, null, t('m.lag')),
+        h('h2', { className: 'disp big', id: 'ds-h' }, t('m.introTitle')),
+        h('p', { className: 'desc-p' }, t('m.introP'))),
       h('div', { className: 'desc-ph' },
         h('figure', { className: 'd1' }, h(Img, { src: 'img/aerial.jpg', alt: t('hero.alt'), style: { objectPosition: '50% 40%' } })),
         h('figure', { className: 'd2' }, h(Img, { src: 'img/street-sunset.jpg', alt: tr(DAY[3].alt), style: { objectPosition: '50% 60%' } })),
         h('figure', { className: 'd3' }, h(Img, { src: 'img/villa-dusk.jpg', alt: 'Sunniva · Marigona Sun' }))))),
     h('section', { className: 'band tintb', 'aria-labelledby': 'jt2-h' }, h('div', { className: 'wrap' },
       h('div', { className: 'life-top' },
-        h('div', { className: 'fstack' }, h(M.Eyebrow, null, t('nav.life')), h('h2', { className: 'disp big', id: 'jt2-h' }, t('j.title'))),
-        h('p', { className: 'desc-p' }, t('life.p'))),
+        h('div', { className: 'fstack' }, h(M.Eyebrow, null, t('nav.life')), h('h2', { className: 'disp big', id: 'jt2-h' }, t('m.lifeTitle')))),
       h('div', { className: 'life-ph' },
         h('figure', null, h(Img, { src: 'img/gym.jpg', alt: tr(DAY[1].alt) }), h('figcaption', null, t('cap.gym'))),
         h('figure', null, h(Img, { src: 'img/mp-road.jpg', alt: t('mp.c.road') }), h('figcaption', null, t('cap.closed')))),
-      h('div', { className: 'life-feats' }, FEATS.map((f, i) => h(M.FeatureTile, { key: i, title: tr(f[0]) }, tr(f[1])))))),
+      h('ul', { className: 'mfeats' }, FEATS.filter((f, i) => [0, 1, 2, 6, 7, 8].includes(i)).map((f, i) => h('li', { key: i }, tr(f[0])))))),
     h(HouseIndex, { withTitle: true, title: t('types.title'), dark: true }),
     h(LocSimple, { ui }),
     h(Belong, { ui }));
@@ -1223,9 +1233,8 @@ function Home({ ui }) {
 function Belong({ ui }) {
   return h('section', { className: 'belong', 'aria-labelledby': 'bl-h' }, h('div', { className: 'wrap belong-in' },
     h('div', { className: 'belong-tx' },
-      h(M.Eyebrow, null, t('bl.eb')),
       h('h2', { className: 'disp', id: 'bl-h' }, t('bl.title')),
-      h('p', { className: 'desc-p' }, t('bl.p')),
+      h('p', { className: 'desc-p' }, t('m.blP')),
       h('div', { className: 'btns' },
         h(M.Button, { variant: 'primary', size: 'lg', onClick: () => ui.visit() }, t('bl.talk')),
         h(M.Button, { variant: 'ghost', size: 'lg', href: '#kontakt' }, t('cta.contact')))),
@@ -1249,8 +1258,6 @@ function Footer({ ui }) {
       h('div', { className: 'foot2-top' },
         h('div', { className: 'foot2-brand' },
           h('img', { src: 'img/mark-white.png', alt: 'Marigona Sun', className: 'foot2-mark' }),
-          h('p', { className: 'foot2-big' }, 'Marigona Sun'),
-          h('p', { className: 'foot2-sub' }, t('ft.sub')),
           h('div', { className: 'foot2-contact' },
             h('a', { className: 'foot2-btn', href: '#kontakt' }, t('cta.contact')),
             h('div', null, h('a', { href: 'mailto:' + MAIL }, MAIL), h('a', { href: 'https://wa.me/' + WA }, '+383 48 226 111')))),
@@ -1332,11 +1339,10 @@ function HousePage({ id, ui }) {
         h('div', { className: 'run' }, h(M.Breadcrumbs, { items: [{ label: t('crumb.home'), href: '#home' }, { label: t('nav.houses'), href: '#shtepite' }, { label: x.name }] }), h('img', { src: 'img/mark-black.png', alt: '' })),
         h('div', { className: 'foot rise' },
           h('h1', { className: 'disp mega', id: 'hp-h' }, x.name),
-          h('div', null, h(M.AreaRange, { min: x.min, max: x.max }), h('p', { className: 'note', style: { color: 'var(--ink)' } }, t('h.areaNote'))),
+          h('div', null, h(M.AreaRange, { min: x.min, max: x.max })),
           h('div', { className: 'hp-cta' },
             h(M.Button, { variant: 'primary', size: 'lg', onClick: () => ui.visit(x.id) }, t('h.visitFor', { n: x.name })),
-            h(M.Button, { variant: 'ghost', size: 'lg', onClick: () => ui.cat() }, t('cta.cat')),
-            h(M.TextLink, { href: 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t('msg.contact') + ' ' + x.name), arrow: true }, t('cta.wa')))))),
+            h(M.Button, { variant: 'ghost', size: 'lg', onClick: () => ui.cat() }, t('cta.cat')))))),
     h(Gallery, { x }),
     h('section', { className: 'band', 'aria-labelledby': 'ot-h', style: { paddingTop: 'var(--space-7)' } }, h('div', { className: 'wrap fstack', style: { gap: 'var(--space-4)' } },
       h(M.Eyebrow, null, h('span', { id: 'ot-h' }, t('h.others'))),
@@ -1344,16 +1350,16 @@ function HousePage({ id, ui }) {
 }
 
 const LIFE = [
-  { img: 'img/gym.jpg', t: ['Qendër fitnesi', 'Fitness centre', 'Fitnesszentrum'], d: ['Qendra e fitnesit është brenda lagjes, me xhama të mëdhenj drejt gjelbërimit. Stërvitja bëhet pjesë e ditës, pa udhëtime nëpër qytet.', 'The fitness centre is inside the neighbourhood, with tall windows onto the greenery. Training becomes part of the day, with no trips across the city.', 'Das Fitnesszentrum liegt im Viertel, mit großen Fenstern ins Grüne. Training wird Teil des Tages, ohne Fahrten durch die Stadt.'] },
-  { img: 'img/street-sunset.jpg', pos: '50% 60%', t: ['Lagje e mbyllur', 'A gated neighbourhood', 'Ein geschlossenes Viertel'], d: ['Rrugët janë të gjera, të qeta dhe vetëm për banorët. Fëmijët luajnë të sigurt, makinat lëvizin ngadalë dhe çdo shtëpi ruan privatësinë e saj.', 'The streets are wide, quiet and for residents only. Children play safely, cars move slowly and every house keeps its privacy.', 'Die Straßen sind breit, ruhig und nur für Bewohner. Kinder spielen sicher, Autos fahren langsam und jedes Haus bewahrt seine Privatsphäre.'] },
-  { img: 'img/aerial.jpg', pos: '50% 30%', t: ['Natyra përreth', 'Nature all around', 'Natur ringsum'], d: ['Liqeni i Badovcit dhe Parku i Gërmisë janë pranë. Shëtitje në pyll, ajër i pastër dhe gjelbërim në çdo rrugë të lagjes.', 'Lake Badovc and Gërmia Park are close by. Walks in the forest, clean air and greenery on every street of the neighbourhood.', 'Der Badovc-See und der Gërmia-Park liegen in der Nähe. Spaziergänge im Wald, saubere Luft und Grün in jeder Straße des Viertels.'] },
-  { img: 'img/villa-dusk.jpg', t: ['Pamje nga 801 metra', 'The view from 801 metres', 'Der Blick von 801 Metern'], d: ['Lagjja ngrihet në 801 m dhe shikon nga perëndimi, mbi Prishtinë. Çdo mbrëmje dielli perëndon para shtëpisë suaj.', 'The neighbourhood sits at 801 m and faces west, over Prishtina. Every evening the sun sets in front of your house.', 'Das Viertel liegt auf 801 m und blickt nach Westen über Prishtina. Jeden Abend geht die Sonne vor Ihrem Haus unter.'] },
-  { img: 'img/evening-living.jpg', t: ['Qetësi & privatësi', 'Calm & privacy', 'Ruhe & Privatsphäre'], d: ['Kur dritat e qytetit ndizen poshtë, shtëpia mbetet e qetë. Arkitekturë me gur, dru dhe xham, e dizajnuar për dritë, ajër dhe hapësirë.', 'When the city lights come on below, the house stays calm. Architecture in stone, timber and glass, designed for light, air and space.', 'Wenn unten die Lichter der Stadt angehen, bleibt das Haus ruhig. Architektur aus Stein, Holz und Glas, gestaltet für Licht, Luft und Raum.'] }
+  { img: 'img/gym.jpg', t: ['Qendër fitnesi', 'Fitness centre', 'Fitnesszentrum'], d: ['Brenda lagjes, me pamje drejt gjelbërimit.', 'Inside the neighbourhood, looking onto greenery.', 'Im Viertel, mit Blick ins Grüne.'] },
+  { img: 'img/street-sunset.jpg', pos: '50% 60%', t: ['Lagje e mbyllur', 'A gated neighbourhood', 'Ein geschlossenes Viertel'], d: ['Rrugë të qeta, vetëm për banorët.', 'Quiet streets, for residents only.', 'Ruhige Straßen, nur für Bewohner.'] },
+  { img: 'img/aerial.jpg', pos: '50% 30%', t: ['Natyra përreth', 'Nature all around', 'Natur ringsum'], d: ['Liqeni i Badovcit dhe Parku i Gërmisë, pranë.', 'Lake Badovc and Gërmia Park, close by.', 'Badovc-See und Gërmia-Park, ganz nah.'] },
+  { img: 'img/villa-dusk.jpg', t: ['Pamje nga 801 metra', 'The view from 801 metres', 'Der Blick von 801 Metern'], d: ['Çdo mbrëmje, perëndimi mbi Prishtinë.', 'Every evening, the sunset over Prishtina.', 'Jeden Abend der Sonnenuntergang über Prishtina.'] },
+  { img: 'img/evening-living.jpg', t: ['Qetësi & privatësi', 'Calm & privacy', 'Ruhe & Privatsphäre'], d: ['Gur, dru dhe xham, për dritë dhe hapësirë.', 'Stone, timber and glass, for light and space.', 'Stein, Holz und Glas, für Licht und Raum.'] }
 ];
 const STAGES = [
-  [['Dielli', 'The sun', 'Die Sonne'], ['Lulja lind e verdhë si dielli: energjia e jetës në Marigona Sun.', 'The flower opens yellow like the sun: the energy of life at Marigona Sun.', 'Die Blume blüht gelb wie die Sonne: die Energie des Lebens in Marigona Sun.']],
-  [['Fara e bardhë', 'The white seed head', 'Die Pusteblume'], ['Bëhet farë e bardhë: ndryshimi kur jeta e re fillon këtu.', 'It turns into a white seed head: the change when a new life begins here.', 'Sie wird zur weißen Pusteblume: der Wandel, wenn hier ein neues Leben beginnt.']],
-  [['Dëshira', 'The wish', 'Der Wunsch'], ['Fryhet si një dëshirë: shpresë dhe besim për një të ardhme më të mirë.', 'It is blown like a wish: hope and trust in a better future.', 'Sie wird wie ein Wunsch weggeblasen: Hoffnung und Vertrauen in eine bessere Zukunft.']]
+  [['Dielli', 'The sun', 'Die Sonne'], ['Energjia e jetës.', 'The energy of life.', 'Die Energie des Lebens.']],
+  [['Fara e bardhë', 'The white seed head', 'Die Pusteblume'], ['Fillimi i një jete të re.', 'The start of a new life.', 'Der Beginn eines neuen Lebens.']],
+  [['Dëshira', 'The wish', 'Der Wunsch'], ['Shpresë për të ardhmen.', 'Hope for the future.', 'Hoffnung auf die Zukunft.']]
 ];
 
 function LifePage({ ui }) {
@@ -1363,8 +1369,7 @@ function LifePage({ ui }) {
       h('div', { className: 'lux-in wrap' },
         h('div', { className: 'lux-tx rise' },
           h('span', { className: 'lux-eb' }, t('nav.life')),
-          h('h1', { className: 'disp', id: 'jt-h' }, t('j.title')),
-          h('p', { className: 'join-p', style: { marginTop: 16 } }, t('j.lead'))),
+          h('h1', { className: 'disp', id: 'jt-h' }, t('m.lifePage'))),
         h('div', { className: 'lux-cta rise' }, h(M.Button, { variant: 'blush', size: 'lg', onClick: () => ui.visit() }, t('cta.visit'))))),
     h('section', { className: 'band', 'aria-labelledby': 'fr-h' }, h('div', { className: 'wrap insp' },
       h('div', { className: 'insp-ph' }, h(Img, { src: 'img/dandelion.jpg', alt: t('fr.alt') })),
@@ -1377,7 +1382,7 @@ function LifePage({ ui }) {
       h('div', { className: 'fstack' }, h(M.Eyebrow, null, t('v.eyebrow')), h('h2', { className: 'disp big', id: 'vl-h' }, t('v.title4'))),
       h('div', { className: 'vals' }, VALS.map((v, i) => h('div', { key: i }, h('h3', null, tr(v[0])), h('p', null, tr(v[1]))))))),
     h('section', { className: 'band', 'aria-labelledby': 'ln-h' }, h('div', { className: 'wrap' },
-      h('div', { className: 'fstack', style: { marginBottom: 'var(--space-8)' } }, h(M.Eyebrow, null, t('ln.eb')), h('h2', { className: 'disp big', id: 'ln-h' }, t('ln.title'))),
+      h('div', { className: 'fstack', style: { marginBottom: 'var(--space-8)' } }, h('h2', { className: 'disp big', id: 'ln-h' }, t('ln.eb'))),
       h('div', { className: 'lrows' }, LIFE.map((x, i) => h('article', { key: i, className: 'lrow' },
         h('figure', { className: 'lrow-ph' }, h(Img, { src: x.img, alt: tr(x.t), style: x.pos ? { objectPosition: x.pos } : null })),
         h('div', { className: 'lrow-tx' },
