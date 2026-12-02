@@ -1618,8 +1618,6 @@ function LifePage({ ui }) {
 
 function LocationPage({ ui }) {
   return h(R.Fragment, null,
-    h(Mast, { crumb: t('nav.loc'), title: t('loc.title'), line: t('loc.lead') }),
-    h('div', { style: { height: 'var(--space-6)' } }),
     h(LocV1, { full: true }),
     h(EndSpread, { ui }));
 }
