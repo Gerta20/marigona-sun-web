@@ -860,7 +860,7 @@ body,#app,#app>div{background:var(--canvas)}
 .sl-name{font-family:var(--font-display);color:#1B1D1A;font-size:clamp(19px,1.6vw,23px);line-height:1.15}
 .sl-meta{display:flex;align-items:center;gap:8px;font-size:14px;color:#4A4642;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sl-dot{opacity:.5}.sl-car{color:#A39890}
-.sl .mhm-land{fill:#F3EDE6}
+.sl .mhm-land{fill:#EFE6DA}
 .sl .mhm-urban{fill:#ECE4DB}
 .sl .mhm-green{fill:#EFDDD3}
 .sl .mhm-water{fill:#D7DFE2;stroke:#C8D2D6;stroke-width:1.5px}
@@ -870,13 +870,13 @@ body,#app,#app>div{background:var(--canvas)}
 .sl .mhm-road-minor{fill:none;stroke:#fff;stroke-width:4.5px;stroke-linecap:round;stroke-linejoin:round}
 .sl .mhm-street{fill:none;stroke:#fff;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .sl .mhm-rail{fill:none;stroke:#A39890;stroke-width:2.5px;stroke-dasharray:10 7}
-.sl .mhm-place text{font-family:var(--font-sans);letter-spacing:.18em;fill:#7A706A;paint-order:stroke;stroke:#F3EDE6;stroke-width:6px;stroke-linejoin:round;font-size:18px;font-weight:600}
+.sl .mhm-place text{font-family:var(--font-sans);letter-spacing:.18em;fill:#7A706A;paint-order:stroke;stroke:#EFE6DA;stroke-width:6px;stroke-linejoin:round;font-size:18px;font-weight:600}
 .sl .mhm-attrib{font-family:var(--font-sans);fill:#7A706A;opacity:.8;font-size:12px}
 .sl .mhm-route{fill:none;stroke:#C98B6B;stroke-width:6px;stroke-linecap:round;stroke-linejoin:round}
 .sl .mhm-dest-stem{stroke:#1B1D1A;stroke-width:3px}
 .sl .mhm-dest-badge{fill:#1B1D1A;stroke:#fff;stroke-width:3px}
 .sl .mhm-dest-num{font-family:var(--font-sans);fill:#fff;font-size:16px;font-weight:600}
-.sl .mhm-dest-name{font-family:var(--font-sans);fill:#1B1D1A;paint-order:stroke;stroke:#F3EDE6;stroke-width:7px;stroke-linejoin:round;font-size:27px;font-weight:500}
+.sl .mhm-dest-name{font-family:var(--font-sans);fill:#1B1D1A;paint-order:stroke;stroke:#EFE6DA;stroke-width:7px;stroke-linejoin:round;font-size:27px;font-weight:500}
 .sl .mhm-dest-km{fill:#7A706A;font-size:19px;font-weight:400}
 .sl .mhm-home-badge{fill:#85625C;filter:drop-shadow(0 6px 12px rgba(133,98,92,.35))}
 .sl .mhm-home-name{font-family:var(--font-sans);letter-spacing:.08em;fill:#fff;font-size:17px;font-weight:600}
@@ -897,10 +897,19 @@ body,#app,#app>div{background:var(--canvas)}
 }
 .sl .mhm-access-pin{fill:#fff;stroke:#85625C;stroke-width:3px}
 .sl .mhm-access-dot{fill:#85625C}
-.sl .mhm-access-label{font-family:var(--font-sans);fill:#85625C;paint-order:stroke;stroke:#F3EDE6;stroke-width:6px;stroke-linejoin:round;font-size:21px;font-weight:500}
+.sl .mhm-access-label{font-family:var(--font-sans);fill:#85625C;paint-order:stroke;stroke:#EFE6DA;stroke-width:6px;stroke-linejoin:round;font-size:21px;font-weight:500}
 @media(max-width:700px){.sl .mhm-access-label{stroke-width:9px;font-size:32px}}
-.sl .mhm-hill-name{font-family:var(--font-sans);font-size:18px;font-weight:500;letter-spacing:.06em;fill:#7A706A;paint-order:stroke;stroke:#F3EDE6;stroke-width:6px;stroke-linejoin:round}
+.sl .mhm-hill-name{font-family:var(--font-sans);font-size:18px;font-weight:500;letter-spacing:.06em;fill:#7A706A;paint-order:stroke;stroke:#EFE6DA;stroke-width:6px;stroke-linejoin:round}
 @media(max-width:700px){.sl .mhm-hill-name{font-size:28px;stroke-width:9px}}
+
+/* milky white everywhere instead of plain white */
+:root,[data-theme="light"]{--canvas:#F3ECE1;--line:#E2D8CC;--sand:#EAE0D4;--surface:#F3ECE1;--white:#F8F3EB}
+html,body{background:#F3ECE1}
+.ms-nav:not(.ms-transparent){background:rgba(243,236,225,.95)}
+.dr-head,.dr-body,.drawer{background:#F8F3EB}
+.dr-body .ms-field input,.dr-body .ms-field textarea,.dr-body .ms-field select{background:#FBF7F1}
+.ck{background:#F8F3EB}
+.sl-frame{background:#EFE6DA}
 </style>
 </head>
 <body>
@@ -936,7 +945,7 @@ const T = {
   'cta.cat': ['Shkarko katalogun', 'Download the catalogue', 'Katalog herunterladen'],
   'cta.catShort': ['Katalogu', 'Catalogue', 'Katalog'],
   'msg.wa': ['Përshëndetje, jam i interesuar për Marigona Sun dhe do të doja më shumë informata rreth projektit.', 'Hello, I am interested in Marigona Sun and would like more information about the project.', 'Hallo, ich interessiere mich für Marigona Sun und hätte gerne mehr Informationen zum Projekt.'],
-  'fm.notes': ['Shënime (opsionale)', 'Notes (optional)', 'Notizen (optional)'],
+  'fm.notes': ['Shënime', 'Notes', 'Notizen'],
   'cta.contact': ['Na kontaktoni', 'Contact us', 'Kontakt aufnehmen'],
   'cta.houses': ['Shiko shtëpitë', 'See the houses', 'Häuser ansehen'],
   'cta.wa': ['Shkruaj në WhatsApp', 'Write on WhatsApp', 'Auf WhatsApp schreiben'],
