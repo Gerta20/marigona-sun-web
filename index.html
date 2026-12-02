@@ -789,6 +789,7 @@ const { useState, useEffect, useRef } = R;
 Object.assign(M.LOGO, { lockupBlack: 'img/logo-black.png', lockupWhite: 'img/logo-white.png', markWhite: 'img/mark-white.png' });
 
 const WA = '38348226111', MAIL = 'belong@marigonasun.com', CATALOGUE = 'https://marigonasun.com/subscribe/';
+const WA_LINK = () => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t('msg.contact'));
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=Marigona+Sun+Prishtina';
 const LANGS = ['sq', 'en', 'de'];
 let LI = 0;
@@ -804,6 +805,7 @@ const T = {
   'cta.visitShort': ['Rezervo vizitë', 'Book a visit', 'Besuch buchen'],
   'cta.cat': ['Shkarko katalogun', 'Download the catalogue', 'Katalog herunterladen'],
   'cta.catShort': ['Katalogu', 'Catalogue', 'Katalog'],
+  'fm.notes': ['Shënime (opsionale)', 'Notes (optional)', 'Notizen (optional)'],
   'cta.contact': ['Na kontaktoni', 'Contact us', 'Kontakt aufnehmen'],
   'cta.houses': ['Shiko shtëpitë', 'See the houses', 'Häuser ansehen'],
   'cta.wa': ['Shkruaj në WhatsApp', 'Write on WhatsApp', 'Auf WhatsApp schreiben'],
@@ -907,7 +909,7 @@ const T = {
   'back': ['Ndrysho të dhënat', 'Edit details', 'Angaben ändern'],
   'close': ['Mbyll', 'Close', 'Schließen'],
   'menu': ['Menyja', 'Menu', 'Menü'],
-  'dr.visitLead': ['Lini të dhënat dhe zgjidhni si takohemi.', 'Leave your details and choose how we meet.', 'Hinterlassen Sie Ihre Angaben und wählen Sie, wie wir uns treffen.'],
+  'dr.visitLead': ['Lini të dhënat dhe ekipi ynë ju kontakton.', 'Leave your details and our team will contact you.', 'Hinterlassen Sie Ihre Angaben, unser Team meldet sich.'],
   'dr.catLead': ['Lini emrin dhe numrin, dhe katalogu hapet menjëherë.', 'Leave your name and number and the catalogue opens right away.', 'Name und Nummer genügen, und der Katalog öffnet sich sofort.'],
   'msg.visit': ['Përshëndetje Marigona Sun, dëshiroj të rezervoj një vizitë.', 'Hello Marigona Sun, I would like to book a visit.', 'Hallo Marigona Sun, ich möchte einen Besuch vereinbaren.'],
   'msg.contact': ['Përshëndetje Marigona Sun,', 'Hello Marigona Sun,', 'Hallo Marigona Sun,'],
@@ -1282,9 +1284,7 @@ function VisitForm({ house, idp }) {
   if (ready) {
     const lines = [t('msg.visit'), '', t('fm.name') + ': ' + v.name, t('fm.phone') + ': ' + v.phone];
     if (v.email) lines.push(t('fm.email') + ': ' + v.email);
-    lines.push(t('fm.mode') + ': ' + t(v.mode === 'show' ? 'fm.show' : 'fm.video'));
-    lines.push(t('fm.house') + ': ' + (v.house ? HOUSES.find(x => x.id === v.house).name : t('fm.any')));
-    if (v.date) lines.push(t('fm.date') + ': ' + v.date + ', ' + t('fm.' + v.time));
+    if (v.house) lines.push(t('fm.house') + ': ' + HOUSES.find(x => x.id === v.house).name);
     if (v.msg.trim()) lines.push(t('fm.msg') + ': ' + v.msg.trim());
     return h(SendStep, { text: lines.join('\n'), subject: 'Marigona Sun · ' + t('msg.subjVisit'), onBack: () => setReady(false) });
   }
@@ -1294,21 +1294,11 @@ function VisitForm({ house, idp }) {
     setErr(er); if (!Object.keys(er).length) setReady(true);
   };
   return h('form', { className: 'fstack', onSubmit: submit, noValidate: true },
-    h('fieldset', { className: 'mode' },
-      h('legend', null, t('fm.mode')),
-      [['show', 'fm.show', 'fm.showSub'], ['video', 'fm.video', 'fm.videoSub']].map(m => h('label', { key: m[0] },
-        h('input', { type: 'radio', name: id('mode'), value: m[0], checked: v.mode === m[0], onChange: set('mode') }),
-        h('b', null, t(m[1])), h('span', null, t(m[2]))))),
     h(M.Input, { id: id('name'), label: t('fm.name'), autoComplete: 'name', value: v.name, onChange: set('name'), error: err.name }),
-    h('div', { className: 'frow' },
-      h(M.Input, { id: id('phone'), label: t('fm.phone'), type: 'tel', autoComplete: 'tel', placeholder: '+383', value: v.phone, onChange: set('phone'), error: err.phone }),
-      h(M.Input, { id: id('email'), label: t('fm.emailOpt'), type: 'email', autoComplete: 'email', value: v.email, onChange: set('email') })),
-    h(M.Select, { id: id('house'), label: t('fm.house'), value: v.house, onChange: set('house'), options: [{ value: '', label: t('fm.any') }].concat(HOUSES.map(x => ({ value: x.id, label: x.name + ' · ' + area(x) }))) }),
-    h('div', { className: 'frow' },
-      h(M.Input, { id: id('date'), label: t('fm.date'), type: 'date', min: today, value: v.date, onChange: set('date') }),
-      h(M.Select, { id: id('time'), label: t('fm.time'), value: v.time, onChange: set('time'), options: [{ value: 'am', label: t('fm.am') }, { value: 'pm', label: t('fm.pm') }] })),
-    h('div', { className: 'ms-field' }, h('label', { htmlFor: id('msg') }, t('fm.msg')), h('textarea', { id: id('msg'), value: v.msg, onChange: set('msg') })),
-    h(M.Button, { variant: 'primary', size: 'lg', type: 'submit', style: { justifyContent: 'center' } }, t('fm.next')),
+    h(M.Input, { id: id('phone'), label: t('fm.phone'), type: 'tel', autoComplete: 'tel', placeholder: '+383', value: v.phone, onChange: set('phone'), error: err.phone }),
+    h(M.Input, { id: id('email'), label: t('fm.emailOpt'), type: 'email', autoComplete: 'email', value: v.email, onChange: set('email') }),
+    h('div', { className: 'ms-field' }, h('label', { htmlFor: id('msg') }, t('fm.notes')), h('textarea', { id: id('msg'), value: v.msg, onChange: set('msg') })),
+    h(M.Button, { variant: 'primary', type: 'submit', style: { justifyContent: 'center' } }, t('fm.next')),
     h('p', { className: 'note' }, t('consent')));
 }
 
@@ -1446,7 +1436,7 @@ function Belong({ ui }) {
       h('p', { className: 'desc-p' }, t('m.blP')),
       h('div', { className: 'btns' },
         h(M.Button, { variant: 'primary', size: 'lg', onClick: () => ui.visit() }, t('bl.talk')),
-        h(M.Button, { variant: 'ghost', size: 'lg', href: '#kontakt' }, t('cta.contact')))),
+        h(M.Button, { variant: 'ghost', size: 'lg', href: WA_LINK(), target: '_blank', rel: 'noopener' }, t('cta.contact')))),
     h('figure', { className: 'belong-ph' }, h(Img, { src: 'img/construction.jpg', alt: t('bl.consAlt'), style: { objectPosition: '50% 48%' } }), h('figcaption', null, t('bl.cons')))));
 }
 
@@ -1468,7 +1458,7 @@ function Footer({ ui }) {
         h('div', { className: 'foot2-brand' },
           h('div', { className: 'foot2-name' }, h('img', { src: 'img/mark-white.png', alt: '', className: 'foot2-mark' }), h('p', { className: 'foot2-big' }, 'Marigona Sun')),
           h('div', { className: 'foot2-contact' },
-            h('a', { className: 'foot2-btn', href: '#kontakt' }, t('cta.contact')),
+            h('a', { className: 'foot2-btn', href: WA_LINK(), target: '_blank', rel: 'noopener' }, t('cta.contact')),
             h('div', null, h('a', { href: 'mailto:' + MAIL }, MAIL), h('a', { href: 'https://wa.me/' + WA }, '+383 48 226 111')))),
         h('nav', { className: 'foot2-cols', 'aria-label': 'Footer' }, cols.map((c, i) => h('div', { key: i },
           h('h3', null, c[0]),
@@ -1487,7 +1477,7 @@ function Join({ ui }) {
         h('p', { className: 'join-p' }, t('join.p')),
         h('div', { className: 'cov-cta' },
           h(M.Button, { variant: 'blush', size: 'lg', onClick: () => ui.visit() }, t('cta.visit')),
-          h(M.Button, { variant: 'inverse', size: 'lg', href: '#kontakt' }, t('cta.contact')),
+          h(M.Button, { variant: 'inverse', size: 'lg', href: WA_LINK(), target: '_blank', rel: 'noopener' }, t('cta.contact')),
           h(ActLink, { className: 'join-link', onAct: () => ui.cat() }, t('cta.cat')))));
 }
 
