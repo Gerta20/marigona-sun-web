@@ -1706,7 +1706,7 @@ function App() {
   const photoTop = route === 'home' || route === 'jeta';
   const transparent = photoTop && !scrolled && !menu;
   const curKey = route === 'home' ? 'nav.home' : route === 'jeta' ? 'nav.life' : route === 'lokacioni' ? 'nav.loc' : route === 'kontakt' ? 'nav.contact' : 'nav.houses';
-  const links = [['nav.home', '#home'], ['nav.life', '#jeta'], ['nav.houses', '#shtepite'], ['nav.loc', '#lokacioni'], ['nav.contact', '#kontakt']].map(l => ({ label: t(l[0]), href: l[1] }));
+  const links = [['nav.home', '#home'], ['nav.life', '#jeta'], ['nav.houses', '#shtepite'], ['nav.loc', '#lokacioni']].map(l => ({ label: t(l[0]), href: l[1] }));
   const navClick = e => {
     if (e.target.closest('.ms-nav > .ms-btn')) { e.preventDefault(); ui.visit(); }
     else if (e.target.closest('.ms-nav-logo')) { e.preventDefault(); location.hash = 'home'; }
