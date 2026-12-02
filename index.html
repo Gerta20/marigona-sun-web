@@ -687,6 +687,16 @@ a.ms-link,.ms-link{color:#7A5246}
 .belong-ph img{aspect-ratio:4/5}
 .belong-ph figcaption{margin-top:12px;font:500 10px/1 var(--font-sans);letter-spacing:.3em;text-transform:uppercase;color:#8A7F78}
 @media(max-width:900px){.belong-ph img{aspect-ratio:4/5}}
+/* facts band: tidy fit */
+.stats-band{padding:clamp(40px,4.5vw,64px) 0}
+.stats-band .stats5{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.stats-band .stats5>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:6px clamp(12px,2vw,28px);margin:0}
+.stats-band .ms-stat-fig{display:flex;align-items:baseline;justify-content:center;gap:6px;font-family:var(--font-display);font-size:clamp(30px,2.8vw,42px);line-height:1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;margin:0}
+.stats-band .ms-stat-fig small{font-size:.55em;line-height:1;opacity:.6;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.stats-band .ms-stat-label{margin:0;line-height:1.4;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8A7F78;text-align:center}
+.stats-band .ms-stat-fig{gap:3px}
+.stats-band .ms-stat-fig small{margin-left:0}
+@media(max-width:700px){.stats-band .stats5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0}.stats-band .stats5>*{padding:22px 10px;border-left:0}.stats-band .stats5>*:nth-child(even){border-left:1px solid var(--line)}.stats-band .stats5>*:nth-child(n+3){border-top:1px solid var(--line)}.stats-band .ms-stat-label{letter-spacing:.2em}}
 </style>
 </head>
 <body>
