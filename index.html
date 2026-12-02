@@ -819,6 +819,12 @@ body,#app,#app>div{background:var(--canvas)}
 .gall-it,.gall-it.g0,.gall-it.g1,.gall-it.g2,.gall-it.g3,.gall-it.g4,.gall-it.g3:last-child{height:auto;width:100%;margin:0 0 clamp(10px,1.4vw,20px);break-inside:avoid;background:transparent}
 .gall-it img{height:auto;display:block}
 @media(max-width:700px){.gall-grid{columns:1}.gall-it,.gall-it.g0,.gall-it.g1,.gall-it.g2,.gall-it.g3,.gall-it.g4{height:auto}}
+
+/* house page: small, quiet actions */
+.hp-cta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:22px;max-width:none}
+.hp-cta .ms-btn{min-height:38px;padding:0 18px;font-size:11px}
+.hp-link{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink,#1B1D1A);background:none;border:0;padding:4px 0;border-bottom:1px solid currentColor;cursor:pointer}
+.hp-link:hover{opacity:.7}
 </style>
 </head>
 <body>
@@ -1576,8 +1582,8 @@ function HousePage({ id, ui }) {
           h('h1', { className: 'disp mega', id: 'hp-h' }, x.name),
           h('div', null, h(M.AreaRange, { min: x.min, max: x.max })),
           h('div', { className: 'hp-cta' },
-            h(M.Button, { variant: 'primary', size: 'lg', onClick: () => ui.visit(x.id) }, t('h.visitFor', { n: x.name })),
-            h(M.Button, { variant: 'ghost', size: 'lg', onClick: () => ui.cat() }, t('cta.cat')))))),
+            h(M.Button, { variant: 'primary', size: 'sm', onClick: () => ui.visit(x.id) }, t('cta.visit')),
+            h(ActLink, { className: 'hp-link', onAct: () => ui.cat() }, t('cta.cat')))))),
     h(Gallery, { x }),
     h('section', { className: 'band', 'aria-labelledby': 'ot-h', style: { paddingTop: 'var(--space-7)' } }, h('div', { className: 'wrap fstack', style: { gap: 'var(--space-4)' } },
       h(M.Eyebrow, null, h('span', { id: 'ot-h' }, t('h.others'))),
