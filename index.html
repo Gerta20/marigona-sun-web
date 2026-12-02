@@ -920,6 +920,11 @@ html,body{background:#F3ECE1}
 .sl-meta{font-size:13px}
 .sl-item{gap:8px;padding:0 18px}
 .sl-cta{padding:11px 15px;font-size:10px}
+
+/* houses grid: last row centred */
+.hc-grid .hc-row{display:flex;flex-wrap:wrap;justify-content:center;column-gap:clamp(14px,1.6vw,24px);row-gap:clamp(24px,2.4vw,40px)}
+.hc-grid .hc-row>*{flex:0 0 calc((100% - 3 * clamp(14px,1.6vw,24px)) / 4);min-width:0}
+@media(max-width:900px){.hc-grid .hc-row>*{flex-basis:calc((100% - clamp(14px,1.6vw,24px)) / 2)}}
 </style>
 </head>
 <body>
