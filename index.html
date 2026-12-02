@@ -624,6 +624,8 @@ a.ms-link,.ms-link{color:#7A5246}
 .foot2-mark{width:40px}
 .band{padding:clamp(72px,8vw,128px) 0}
 @media(max-width:700px){.mfeats{grid-template-columns:minmax(0,1fr)}}
+.foot2-name{display:flex;align-items:center;gap:22px}
+.foot2-name .foot2-big{margin:0;font-size:clamp(38px,4vw,58px)}
 </style>
 </head>
 <body>
@@ -915,9 +917,7 @@ function HouseIndex({ withTitle, title, dark }) {
         h('ul', { className: 'idx' }, HOUSES.map((o, i) => h('li', { key: o.id },
           h('a', { href: '#' + o.id, 'aria-current': i === a, onMouseEnter: () => setA(i), onFocus: () => setA(i) },
             h('img', { className: 'th', src: o.img, alt: '', loading: 'lazy' }),
-            h('span', { className: 'nm' }, o.name), h('span', { className: 'ar' }, area(o)))))),
-        h('div', { className: 'btns', style: { justifyContent: 'space-between' } },
-          h(M.TextLink, { href: '#shtepite', arrow: true }, t('sp.compare'))))));
+            h('span', { className: 'nm' }, o.name), h('span', { className: 'ar' }, area(o)))))))));
 }
 
 function MasterplanSpread({ onVisit }) {
@@ -1248,16 +1248,16 @@ const PetalLines = () => h('svg', { className: 'foot-lines', viewBox: '-500 -500
 function Footer({ ui }) {
   const go = (e, f) => { e.preventDefault(); f(); };
   const cols = [
-    [t('ft.c1'), [[t('nav.home'), '#home'], [t('nav.life'), '#jeta'], [t('ft.plan'), '#jeta']]],
-    [t('ft.c2'), [[t('ft.find'), '#shtepite'], [t('types.title'), '#shtepite'], [t('sp.compare'), '#shtepite']]],
-    [t('ft.c3'), [[t('nav.loc'), '#lokacioni'], [t('ft.visit'), null, ui.visit], [t('cta.catShort'), null, ui.cat]]]
+    [t('ft.c1'), [[t('nav.home'), '#home'], [t('nav.life'), '#jeta'], [t('nav.loc'), '#lokacioni']]],
+    [t('ft.c2'), [[t('ft.find'), '#shtepite'], [t('types.title'), '#shtepite']]],
+    [t('ft.c3'), [[t('ft.visit'), null, ui.visit], [t('cta.catShort'), null, ui.cat], [t('nav.contact'), '#kontakt']]]
   ];
   return h('footer', { className: 'foot2' },
     h(PetalLines),
     h('div', { className: 'wrap foot2-in' },
       h('div', { className: 'foot2-top' },
         h('div', { className: 'foot2-brand' },
-          h('img', { src: 'img/mark-white.png', alt: 'Marigona Sun', className: 'foot2-mark' }),
+          h('div', { className: 'foot2-name' }, h('img', { src: 'img/mark-white.png', alt: '', className: 'foot2-mark' }), h('p', { className: 'foot2-big' }, 'Marigona Sun')),
           h('div', { className: 'foot2-contact' },
             h('a', { className: 'foot2-btn', href: '#kontakt' }, t('cta.contact')),
             h('div', null, h('a', { href: 'mailto:' + MAIL }, MAIL), h('a', { href: 'https://wa.me/' + WA }, '+383 48 226 111')))),
@@ -1294,15 +1294,7 @@ function HousesPage({ ui }) {
   return h(R.Fragment, null,
     h(Mast, { crumb: t('nav.houses'), title: t('houses.title'), line: t('houses.lead') }),
     h('div', { style: { height: 'var(--space-6)' } }),
-    h(HouseIndex, null),
-    h('section', { className: 'band', 'aria-labelledby': 'rg-h' }, h('div', { className: 'wrap' },
-      h('h2', { className: 'disp big', id: 'rg-h' }, t('sp.compare')),
-      h('div', { className: 'ranges' },
-        HOUSES.slice().sort((a, b) => a.min - b.min).map(x => h('a', { key: x.id, className: 'rg', href: '#' + x.id },
-          h('span', { className: 'rg-n' }, x.name),
-          h('span', { className: 'rg-bar' }, h('i', { style: { left: ((x.min - 300) / 600 * 100) + '%', width: Math.max((x.max - x.min) / 600 * 100, 1.5) + '%' } })),
-          h('span', { className: 'rg-v' }, area(x)))),
-        h('div', { className: 'axis', 'aria-hidden': 'true' }, h('span'), h('div', null, ['300', '450', '600', '750', '900 m²'].map(s => h('span', { key: s }, s))), h('span'))))));
+    h(HouseIndex, null));
 }
 
 function Gallery({ x }) {
@@ -1388,8 +1380,7 @@ function LifePage({ ui }) {
         h('div', { className: 'lrow-tx' },
           h('span', { className: 'lrow-n' }, String(i + 1).padStart(2, '0')),
           h('h3', { className: 'disp mid' }, tr(x.t)),
-          h('p', { className: 'desc-p' }, tr(x.d)))))))),
-    h(MasterplanSpread, { onVisit: ui.visit }));
+          h('p', { className: 'desc-p' }, tr(x.d)))))))));
 }
 
 function LocationPage({ ui }) {
