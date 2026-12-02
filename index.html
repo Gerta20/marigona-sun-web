@@ -723,6 +723,20 @@ a.ms-link,.ms-link{color:#7A5246}
 @media(max-width:560px){.lrows{grid-template-columns:minmax(0,1fr)}.lrow,.lrow:first-child{grid-column:auto}}
 .lrow-tx{align-items:center}
 .lrow-n{grid-row:auto;padding-top:0}
+/* home location: neat */
+.loch{background:var(--canvas);padding:clamp(72px,8vw,120px) 0}
+.loch-in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,5vw,80px);align-items:center}
+.loch-tx{display:flex;flex-direction:column;gap:18px}
+.loch h2{font-size:clamp(30px,3vw,44px);line-height:1.12;margin:0}
+.loch-pts{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.loch-pts li{padding:13px 0;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:19px}
+.loch-btns{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:10px}
+.loch-map{display:block;overflow:hidden;background:#E7CBC0}
+.loch-map img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:62% 55%;transition:transform 1600ms cubic-bezier(.2,.7,.2,1)}
+.loch-map:hover img{transform:scale(1.03)}
+.loch-map:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+@media(max-width:900px){.loch-in{grid-template-columns:minmax(0,1fr)}.loch-map{order:-1}}
+.loch-pts li,.lrow-tx h3{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 </style>
 </head>
 <body>
@@ -764,6 +778,9 @@ const T = {
   'g.next': ['Më tej', 'Next', 'Weiter'],
   'bl.cons': ['Ndërtimi, në vazhdim.', 'Construction, under way.', 'Der Bau schreitet voran.'],
   'bl.consAlt': ['Kantieri i Marigona Sun në agim, mbi mjegull, me malet pas', 'The Marigona Sun site at dawn above the fog, with the mountains behind', 'Die Baustelle von Marigona Sun im Morgengrauen über dem Nebel, mit Bergen dahinter'],
+  'lh.p1': ['801 m mbi nivelin e detit', '801 m above sea level', '801 m über dem Meer'],
+  'lh.p2': ['Pranë Liqenit të Badovcit', 'Close to Lake Badovc', 'Nahe dem Badovc-See'],
+  'lh.p3': ['Pranë Parkut të Gërmisë', 'Close to Gërmia Park', 'Nahe dem Gërmia-Park'],
   'm.lag': ['Lagjja', 'The neighbourhood', 'Das Viertel'],
   'm.introTitle': ['Jo vetëm një vendbanim, por një stil jetese.', 'Not just a place to live, a way of living.', 'Nicht nur ein Wohnort, eine Lebensweise.'],
   'm.introP': ['Një lagje e mbyllur në kodrat e Prishtinës: dritë, ajër dhe qetësi.', 'A gated neighbourhood in the hills of Prishtina: light, air and calm.', 'Ein geschlossenes Viertel in den Hügeln von Prishtina: Licht, Luft und Ruhe.'],
@@ -1346,6 +1363,18 @@ function HouseCards({ strip }) {
         h('span', { className: 'hc-tx' }, h('b', null, x.name), h('span', null, area(x)))))))));
 }
 
+function LocHome() {
+  return h('section', { className: 'loch', 'aria-labelledby': 'lh-h' }, h('div', { className: 'wrap loch-in' },
+    h('div', { className: 'loch-tx' },
+      h(M.Eyebrow, null, t('loc.eyebrow')),
+      h('h2', { className: 'disp', id: 'lh-h' }, t('ls.title')),
+      h('ul', { className: 'loch-pts' }, [t('lh.p1'), t('lh.p2'), t('lh.p3')].map((x, i) => h('li', { key: i }, x))),
+      h('div', { className: 'loch-btns' },
+        h('a', { className: 'locs-link', href: MAPS_PIN, target: '_blank', rel: 'noopener' }, t('cta.maps'), ' ↗'),
+        h('a', { className: 'locs-link', href: '#lokacioni' }, t('loc.more'), ' →'))),
+    h('a', { className: 'loch-map', href: '#lokacioni', 'aria-label': t('loc.more') }, h(Img, { src: 'img/map.jpg', alt: t('loc.mapAlt') }))));
+}
+
 function Home({ ui }) {
   return h(R.Fragment, null,
     h('section', { className: 'lux', 'aria-labelledby': 'lux-h' },
@@ -1370,6 +1399,7 @@ function Home({ ui }) {
           h('figure', { className: 'd3' }, h(Img, { src: 'img/gym.jpg', alt: tr(DAY[1].alt) })))),
       h(Feats, null))),
     h(HouseCards, { strip: true }),
+    h(LocHome, null),
     h(Belong, { ui }));
 }
 
