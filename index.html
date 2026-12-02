@@ -626,6 +626,7 @@ a.ms-link,.ms-link{color:#7A5246}
 @media(max-width:700px){.mfeats{grid-template-columns:minmax(0,1fr)}}
 .foot2-name{display:flex;align-items:center;gap:22px}
 .foot2-name .foot2-big{margin:0;font-size:clamp(38px,4vw,58px)}
+.mapbox{background:#E7CBC0}
 </style>
 </head>
 <body>
@@ -993,6 +994,20 @@ function SunMap() {
       h('image', { href: 'img/mark-white.png', x: -11, y: -11, width: 22, height: 22 })),
     lab(380, 258, 'Marigona Sun', '801 m', 'start'));
 }
+function LocV1({ full }) {
+  return h('section', { className: 'spread w46', 'aria-labelledby': 'lc-h' },
+    h('div', { className: 'mapbox' }, h(Img, { src: 'img/map.jpg', alt: t('loc.mapAlt') })),
+    h('div', { className: 'page tint' },
+      h(Run, { label: t('loc.eyebrow') }),
+      h('div', { className: 'foot' },
+        h('h2', { className: 'disp big', id: 'lc-h' }, t('loc.title')),
+        h('p', { className: 'line' }, full ? t('loc.lead') : t('ls.p')),
+        full ? h('ul', { className: 'pts' }, MARKS.filter(m => !m[1]).map(m => h('li', { key: m[0] }, m[0])), NATURE.map(n => h('li', { key: n[0] }, tr(n), h('small', null, t('loc.nature'))))) : null,
+        h('div', { className: 'btns' },
+          h(M.Button, { variant: 'primary', href: MAPS_PIN, target: '_blank', rel: 'noopener' }, t('cta.maps')),
+          full ? null : h(M.TextLink, { href: '#lokacioni', arrow: true }, t('loc.more'))))));
+}
+
 function LocSimple({ ui }) {
   return h('section', { className: 'locs', id: 'lokacioni-sec', 'aria-labelledby': 'ls-h' }, h('div', { className: 'wrap locs-in' },
     h('div', { className: 'locs-tx' },
@@ -1226,7 +1241,7 @@ function Home({ ui }) {
         h('figure', null, h(Img, { src: 'img/mp-road.jpg', alt: t('mp.c.road') }), h('figcaption', null, t('cap.closed')))),
       h('ul', { className: 'mfeats' }, FEATS.filter((f, i) => [0, 1, 2, 6, 7, 8].includes(i)).map((f, i) => h('li', { key: i }, tr(f[0])))))),
     h(HouseIndex, { withTitle: true, title: t('types.title'), dark: true }),
-    h(LocSimple, { ui }),
+    h(LocV1, null),
     h(Belong, { ui }));
 }
 
@@ -1387,7 +1402,7 @@ function LocationPage({ ui }) {
   return h(R.Fragment, null,
     h(Mast, { crumb: t('nav.loc'), title: t('loc.title'), line: t('loc.lead') }),
     h('div', { style: { height: 'var(--space-6)' } }),
-    h(LocSimple, { ui }),
+    h(LocV1, { full: true }),
     h(EndSpread, { ui }));
 }
 
