@@ -813,6 +813,12 @@ body,#app,#app>div{background:var(--canvas)}
 .mapbox{background:#E7CBC0}
 .lux .lux-eb{display:block;font:600 11px/1 var(--font-sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:14px}
 .lagj .desc .desc-p{max-width:470px;font-variant-numeric:lining-nums}
+
+/* galleries: whole photos, nothing cropped */
+.gall-grid{display:block;columns:2;column-gap:clamp(10px,1.4vw,20px)}
+.gall-it,.gall-it.g0,.gall-it.g1,.gall-it.g2,.gall-it.g3,.gall-it.g4,.gall-it.g3:last-child{height:auto;width:100%;margin:0 0 clamp(10px,1.4vw,20px);break-inside:avoid;background:transparent}
+.gall-it img{height:auto;display:block}
+@media(max-width:700px){.gall-grid{columns:1}.gall-it,.gall-it.g0,.gall-it.g1,.gall-it.g2,.gall-it.g3,.gall-it.g4{height:auto}}
 </style>
 </head>
 <body>
@@ -1048,12 +1054,12 @@ const tr = a => a[LI] ?? a[0];
 
 const HOUSES = [
   { id: 'cyra', name: 'Cyra', min: 446, max: 662, img: 'img/h-cyra.jpg', pos: '60% 50%', gal: ['img/g/cyra-1.jpg', 'img/g/cyra-2.jpg', 'img/g/cyra-3.jpg', 'img/g/cyra-4.jpg', 'img/g/cyra-5.jpg'], own: true, line: ['Gur, dru dhe një tarracë mbi pishinë.', 'Stone, timber and a terrace above the pool.', 'Stein, Holz und eine Terrasse über dem Pool.'] },
-  { id: 'solara', name: 'Solara', min: 331, max: 387, img: 'img/h-solara.jpg', pos: '50% 50%', gal: ['img/g/solara-1.jpg', 'img/g/solara-2.jpg', 'img/g/solara-3.jpg', 'img/g/solara-4.jpg'], own: true, line: ['Xhama të lartë që mbledhin dritën e mbrëmjes.', 'Tall glass that gathers the evening light.', 'Hohe Fenster, die das Abendlicht sammeln.'] },
+  { id: 'solara', name: 'Solara', min: 331, max: 387, img: 'img/h-solara.jpg', pos: '50% 50%', gal: ['img/g/solara-2.jpg', 'img/g/solara-5.jpg', 'img/g/solara-3.jpg', 'img/g/solara-4.jpg'], own: true, line: ['Xhama të lartë që mbledhin dritën e mbrëmjes.', 'Tall glass that gathers the evening light.', 'Hohe Fenster, die das Abendlicht sammeln.'] },
   { id: 'sunniva', name: 'Sunniva', min: 594, max: 695, img: 'img/h-sunniva.jpg', pos: '50% 60%', gal: ['img/g/sunniva-1.jpg', 'img/g/sunniva-2.jpg', 'img/g/sunniva-3.jpg', 'img/g/sunniva-4.jpg', 'img/evening-living.jpg'], own: true, line: ['Volume të pastra, të hapura nga drita.', 'Clean volumes, opened to the light.', 'Klare Volumen, offen zum Licht.'] },
   { id: 'aelia', name: 'Aelia', min: 536, max: 547, img: 'img/h-aelia.jpg', pos: '50% 55%', gal: ['img/g/aelia-1.jpg', 'img/g/aelia-2.jpg', 'img/g/aelia-3.jpg', 'img/g/aelia-4.jpg', 'img/g/aelia-5.jpg'], own: true, line: ['Tarraca të gjelbra mbi një kopsht privat.', 'Green terraces above a private garden.', 'Grüne Terrassen über einem privaten Garten.'] },
   { id: 'ravi', name: 'Ravi', min: 724, max: 870, img: 'img/h-ravi.jpg', pos: '50% 62%', own: true, gal: ['img/g/ravi-1.jpg', 'img/g/ravi-2.jpg', 'img/g/ravi-3.jpg', 'img/g/ravi-4.jpg', 'img/g/ravi-5.jpg', 'img/g/ravi-6.jpg'], line: ['Shtëpia më e madhe, për familje që rriten.', 'The largest house, for families that grow.', 'Das größte Haus, für Familien, die wachsen.'] },
-  { id: 'kalinda', name: 'Kalinda', min: 366, max: 501, img: 'img/h-kalinda.jpg', pos: '52% 50%', gal: ['img/g/kalinda-1.jpg', 'img/g/kalinda-2.jpg', 'img/g/kalinda-3.jpg', 'img/g/kalinda-5.jpg', 'img/g/kalinda-6.jpg'], own: true, line: ['Fasadë guri dhe dritare që ngjiten drejt qiellit.', 'A stone façade and windows that rise to the sky.', 'Steinfassade und Fenster, die zum Himmel steigen.'] },
-  { id: 'solene', name: 'Solene', min: 318, max: 384, img: 'img/h-solene.jpg', pos: '50% 50%', gal: ['img/g/solene-1.jpg', 'img/g/solene-2.jpg', 'img/g/solene-3.jpg', 'img/g/solene-4.jpg', 'img/g/solene-5.jpg'], own: true, line: ['Pishinë e ngritur mes gjelbërimit.', 'A raised pool set in greenery.', 'Ein erhöhter Pool im Grün.'] }
+  { id: 'kalinda', name: 'Kalinda', min: 366, max: 501, img: 'img/h-kalinda.jpg', pos: '52% 50%', gal: ['img/g/kalinda-2.jpg', 'img/g/kalinda-4.jpg', 'img/g/kalinda-3.jpg', 'img/g/kalinda-5.jpg', 'img/g/kalinda-6.jpg'], own: true, line: ['Fasadë guri dhe dritare që ngjiten drejt qiellit.', 'A stone façade and windows that rise to the sky.', 'Steinfassade und Fenster, die zum Himmel steigen.'] },
+  { id: 'solene', name: 'Solene', min: 318, max: 384, img: 'img/h-solene.jpg', pos: '50% 50%', gal: ['img/g/solene-3.jpg', 'img/g/solene-1.jpg', 'img/g/solene-4.jpg', 'img/g/solene-5.jpg'], own: true, line: ['Pishinë e ngritur mes gjelbërimit.', 'A raised pool set in greenery.', 'Ein erhöhter Pool im Grün.'] }
 ];
 HOUSES.sort((a, b) => a.min - b.min);
 const HID = HOUSES.map(x => x.id);
