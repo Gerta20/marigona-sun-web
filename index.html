@@ -679,6 +679,11 @@ a.ms-link,.ms-link{color:#7A5246}
 .hc-card:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 @media(max-width:900px){.hc-grid .hc-row{grid-template-columns:repeat(2,minmax(0,1fr))}.hc-strip .hc-row{grid-auto-columns:70%}}
 .hc-strip .hc-row{margin-right:calc((100% - 100vw) / 2);padding-right:max(5vw,16px)}
+.endq{background:#EFE3D9;padding:clamp(64px,7vw,104px) 0;text-align:center}
+.endq-in{display:flex;flex-direction:column;align-items:center;gap:14px}
+.endq h2{font-size:clamp(28px,2.8vw,40px);line-height:1.15;margin:0}
+.endq p{margin:0;font-size:15px;color:#6E6863}
+.endq-btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 28px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -1123,23 +1128,12 @@ function LocationSpread({ full }) {
 }
 
 function EndSpread({ ui }) {
-  return h('section', { className: 'spread', 'aria-label': t('visit.title') },
-    h('div', { className: 'page ink' },
-      h(Run, { label: t('visit.eyebrow'), dark: true }),
-      h('div', { className: 'foot' },
-        h('h2', { className: 'disp mega' }, t('visit.title')),
-        h('p', { className: 'line' }, t('end.line')),
-        h('div', { className: 'btns' },
-          h(M.Button, { variant: 'blush', size: 'lg', onClick: () => ui.visit() }, t('cta.visit')),
-          h(M.Button, { variant: 'inverse', size: 'lg', href: '#kontakt' }, t('cta.contact'))))),
-    h('div', { className: 'page blush' },
-      h(Petal, null),
-      h(Run, { label: t('cat.eyebrow') }),
-      h(Img, { className: 'end-ph', src: 'img/dandelion.jpg', alt: '' }),
-      h('div', { className: 'foot' },
-        h('h2', { className: 'disp big' }, t('cat.title')),
-        h('p', { className: 'line' }, t('cat.short')),
-        h('div', null, h(M.Button, { variant: 'primary', size: 'lg', onClick: () => ui.cat() }, t('cat.submit'))))));
+  return h('section', { className: 'endq', 'aria-labelledby': 'eq-h' }, h('div', { className: 'wrap endq-in' },
+    h('h2', { className: 'disp', id: 'eq-h' }, t('visit.title')),
+    h('p', null, t('end.line')),
+    h('div', { className: 'endq-btns' },
+      h(M.Button, { variant: 'primary', onClick: () => ui.visit() }, t('cta.visit')),
+      h('a', { className: 'locs-link', href: '#', onClick: e => { e.preventDefault(); ui.cat(); } }, t('cat.submit'), ' →'))));
 }
 
 function CatalogueForm({ compact }) {
