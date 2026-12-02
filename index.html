@@ -737,6 +737,9 @@ a.ms-link,.ms-link{color:#7A5246}
 .loch-map:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 @media(max-width:900px){.loch-in{grid-template-columns:minmax(0,1fr)}.loch-map{order:-1}}
 .loch-pts li,.lrow-tx h3{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.loch h2.loch-eb{margin:0;font:500 10px/1 var(--font-sans);letter-spacing:.36em;text-transform:uppercase;color:#8A5F52}
+.loch-btns{flex-direction:column;gap:18px;margin-top:6px}
+.loch-btns .locs-link{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -1366,9 +1369,7 @@ function HouseCards({ strip }) {
 function LocHome() {
   return h('section', { className: 'loch', 'aria-labelledby': 'lh-h' }, h('div', { className: 'wrap loch-in' },
     h('div', { className: 'loch-tx' },
-      h(M.Eyebrow, null, t('loc.eyebrow')),
-      h('h2', { className: 'disp', id: 'lh-h' }, t('ls.title')),
-      h('ul', { className: 'loch-pts' }, [t('lh.p1'), t('lh.p2'), t('lh.p3')].map((x, i) => h('li', { key: i }, x))),
+      h('h2', { className: 'loch-eb', id: 'lh-h' }, t('loc.eyebrow')),
       h('div', { className: 'loch-btns' },
         h('a', { className: 'locs-link', href: MAPS_PIN, target: '_blank', rel: 'noopener' }, t('cta.maps'), ' ↗'),
         h('a', { className: 'locs-link', href: '#lokacioni' }, t('loc.more'), ' →'))),
