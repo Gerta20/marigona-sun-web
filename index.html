@@ -721,6 +721,8 @@ a.ms-link,.ms-link{color:#7A5246}
 #ln-h{font-size:clamp(30px,3vw,44px)}
 @media(max-width:900px){.lrows{grid-template-columns:repeat(2,minmax(0,1fr))}.lrow,.lrow:nth-child(-n+2){grid-column:span 1}.lrow:first-child{grid-column:span 2}}
 @media(max-width:560px){.lrows{grid-template-columns:minmax(0,1fr)}.lrow,.lrow:first-child{grid-column:auto}}
+.lrow-tx{align-items:center}
+.lrow-n{grid-row:auto;padding-top:0}
 </style>
 </head>
 <body>
@@ -1483,11 +1485,11 @@ function HousePage({ id, ui }) {
 }
 
 const LIFE = [
-  { img: 'img/gym.jpg', t: ['Qendër fitnesi', 'Fitness centre', 'Fitnesszentrum'], d: ['Brenda lagjes, me pamje drejt gjelbërimit.', 'Inside the neighbourhood, looking onto greenery.', 'Im Viertel, mit Blick ins Grüne.'] },
   { img: 'img/street-sunset.jpg', pos: '50% 60%', t: ['Lagje e mbyllur', 'A gated neighbourhood', 'Ein geschlossenes Viertel'], d: ['Rrugë të qeta, vetëm për banorët.', 'Quiet streets, for residents only.', 'Ruhige Straßen, nur für Bewohner.'] },
   { img: 'img/aerial.jpg', pos: '50% 30%', t: ['Natyra përreth', 'Nature all around', 'Natur ringsum'], d: ['Liqeni i Badovcit dhe Parku i Gërmisë, pranë.', 'Lake Badovc and Gërmia Park, close by.', 'Badovc-See und Gërmia-Park, ganz nah.'] },
   { img: 'img/villa-dusk.jpg', t: ['Pamje nga 801 metra', 'The view from 801 metres', 'Der Blick von 801 Metern'], d: ['Çdo mbrëmje, perëndimi mbi Prishtinë.', 'Every evening, the sunset over Prishtina.', 'Jeden Abend der Sonnenuntergang über Prishtina.'] },
-  { img: 'img/kalinda-front.jpg', pos: '50% 55%', t: ['Qetësi & privatësi', 'Calm & privacy', 'Ruhe & Privatsphäre'], d: ['Gur, dru dhe xham, për dritë dhe hapësirë.', 'Stone, timber and glass, for light and space.', 'Stein, Holz und Glas, für Licht und Raum.'] }
+  { img: 'img/gym.jpg', t: ['Qendër fitnesi', 'Fitness centre', 'Fitnesszentrum'], d: ['Brenda lagjes, me pamje drejt gjelbërimit.', 'Inside the neighbourhood, looking onto greenery.', 'Im Viertel, mit Blick ins Grüne.'] },
+  { img: 'img/private-pool.jpg', pos: '50% 55%', t: ['Qetësi & privatësi', 'Calm & privacy', 'Ruhe & Privatsphäre'], d: ['Gur, dru dhe xham, për dritë dhe hapësirë.', 'Stone, timber and glass, for light and space.', 'Stein, Holz und Glas, für Licht und Raum.'] }
 ];
 const STAGES = [
   [['Dielli', 'The sun', 'Die Sonne'], ['Energjia e jetës.', 'The energy of life.', 'Die Energie des Lebens.']],
@@ -1518,8 +1520,7 @@ function LifePage({ ui }) {
         h('figure', { className: 'lrow-ph' }, h(Img, { src: x.img, alt: tr(x.t), style: x.pos ? { objectPosition: x.pos } : null })),
         h('div', { className: 'lrow-tx' },
           h('span', { className: 'lrow-n' }, String(i + 1).padStart(2, '0')),
-          h('h3', { className: 'disp mid' }, tr(x.t)),
-          h('p', { className: 'desc-p' }, tr(x.d)))))))));
+          h('h3', { className: 'disp mid' }, tr(x.t)))))))));
 }
 
 function LocationPage({ ui }) {
