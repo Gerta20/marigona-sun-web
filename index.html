@@ -944,6 +944,7 @@ html,body{background:#F3ECE1}
 /* keep the hero text above the photos at all times */
 .hs{z-index:0;isolation:isolate}
 .lux-in{z-index:3}
+.hs-i.first{opacity:1;z-index:2;transform:scale(1.07);transition:none}
 </style>
 </head>
 <body>
@@ -1538,13 +1539,19 @@ const JETA_SLIDES = [
 function HeroSlides({ slides }) {
   const SLIDES = slides || HERO_SLIDES;
   const [i, setI] = useState(0);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let r2;
+    const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setReady(true)); });
+    return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
+  }, []);
   useEffect(() => {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = setInterval(() => setI(n => (n + 1) % SLIDES.length), 7000);
     return () => clearInterval(id);
   }, []);
   return h('div', { className: 'hs', 'aria-hidden': 'true' }, SLIDES.map((sl, k) =>
-    h('img', { key: k, src: sl[0], alt: '', className: 'hs-i' + (k === i ? ' on' : '') + (k === (i + SLIDES.length - 1) % SLIDES.length ? ' prev' : ''), style: { objectPosition: sl[1] }, loading: 'eager', decoding: 'async' })));
+    h('img', { key: k, src: sl[0], alt: '', className: 'hs-i' + (!ready ? (k === 0 ? ' first' : '') : (k === i ? ' on' : '') + (k === (i + SLIDES.length - 1) % SLIDES.length ? ' prev' : '')), style: { objectPosition: sl[1] }, loading: 'eager', decoding: 'async' })));
 }
 
 const FICON = {
