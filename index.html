@@ -941,11 +941,9 @@ html,body{background:#F3ECE1}
 @media(prefers-reduced-motion:reduce){.hs-i,.hs-i.on,.hs-i.prev{transform:none;transition:opacity 1.2s ease}}
 .lux-tx,.lux-tx *{animation:none!important;transform:none!important}
 
-/* slideshows: fade only, no zoom, so nothing moves */
-.hs-i,.hs-i.on,.hs-i.prev{transform:none!important;animation:none!important}
-.hs-i{transition:opacity 2.6s cubic-bezier(.4,0,.2,1)!important}
-.hs-i.prev{transition:opacity 0s!important}
-.lux,.lux-in,.lux-tx{transform:none!important}
+/* keep the hero text above the photos at all times */
+.hs{z-index:0;isolation:isolate}
+.lux-in{z-index:3}
 </style>
 </head>
 <body>
