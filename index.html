@@ -933,6 +933,12 @@ html,body{background:#F3ECE1}
 .sl-list .sl-item,.sl-list .sl-item:first-child,.sl-list .sl-item:nth-child(3n+1){display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:14px 0;border-left:0;border-top:1px solid rgba(27,29,26,.14)}
 .sl-list .sl-item:first-child{border-top:0}
 }
+
+/* slideshows: smooth crossfade, no snap, no dark dip */
+.hs-i{opacity:0;z-index:0;transform:scale(1.07);animation:none!important;transition:opacity 2.6s cubic-bezier(.4,0,.2,1),transform 0s linear 2.6s;backface-visibility:hidden}
+.hs-i.on{opacity:1;z-index:2;transform:scale(1);transition:opacity 2.6s cubic-bezier(.4,0,.2,1),transform 10s linear}
+.hs-i.prev{opacity:1;z-index:1;transform:scale(1);transition:opacity 0s,transform 10s linear}
+@media(prefers-reduced-motion:reduce){.hs-i,.hs-i.on,.hs-i.prev{transform:none;transition:opacity 1.2s ease}}
 </style>
 </head>
 <body>
@@ -1533,7 +1539,7 @@ function HeroSlides({ slides }) {
     return () => clearInterval(id);
   }, []);
   return h('div', { className: 'hs', 'aria-hidden': 'true' }, SLIDES.map((sl, k) =>
-    h('img', { key: k, src: sl[0], alt: '', className: 'hs-i' + (k === i ? ' on' : '') + (k === (i + SLIDES.length - 1) % SLIDES.length ? ' prev' : ''), style: { objectPosition: sl[1] }, loading: k < 2 ? 'eager' : 'lazy', decoding: 'async' })));
+    h('img', { key: k, src: sl[0], alt: '', className: 'hs-i' + (k === i ? ' on' : '') + (k === (i + SLIDES.length - 1) % SLIDES.length ? ' prev' : ''), style: { objectPosition: sl[1] }, loading: 'eager', decoding: 'async' })));
 }
 
 const FICON = {
