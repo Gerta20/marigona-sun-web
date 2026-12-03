@@ -940,6 +940,12 @@ html,body{background:#F3ECE1}
 .hs-i.prev{opacity:1;z-index:1;transform:scale(1);transition:opacity 0s,transform 10s linear}
 @media(prefers-reduced-motion:reduce){.hs-i,.hs-i.on,.hs-i.prev{transform:none;transition:opacity 1.2s ease}}
 .lux-tx,.lux-tx *{animation:none!important;transform:none!important}
+
+/* slideshows: fade only, no zoom, so nothing moves */
+.hs-i,.hs-i.on,.hs-i.prev{transform:none!important;animation:none!important}
+.hs-i{transition:opacity 2.6s cubic-bezier(.4,0,.2,1)!important}
+.hs-i.prev{transition:opacity 0s!important}
+.lux,.lux-in,.lux-tx{transform:none!important}
 </style>
 </head>
 <body>
