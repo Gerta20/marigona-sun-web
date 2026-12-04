@@ -945,6 +945,28 @@ html,body{background:#F3ECE1}
 .hs{z-index:0;isolation:isolate}
 .lux-in{z-index:3}
 .hs-i.first{opacity:1;z-index:2;transform:scale(1.07);transition:none}
+
+/* tighter, even vertical rhythm on every screen */
+.band{padding-top:clamp(52px,5.6vw,84px);padding-bottom:clamp(52px,5.6vw,84px)}
+.hc{padding-top:clamp(52px,5.6vw,84px);padding-bottom:clamp(52px,5.6vw,84px)}
+.hc.hc-grid{padding-top:clamp(20px,2.4vw,36px);padding-bottom:clamp(52px,5.6vw,84px)}
+.belong{padding-top:clamp(52px,5.2vw,80px);padding-bottom:clamp(52px,5.2vw,80px)}
+.endq{padding-top:clamp(48px,5vw,76px);padding-bottom:clamp(48px,5vw,76px)}
+.sl{padding-top:clamp(48px,5.2vw,76px);padding-bottom:clamp(44px,4.6vw,68px)}
+.foot2{padding-top:clamp(48px,5vw,72px)}
+.foot2-base{margin-top:clamp(32px,3.6vw,52px)}
+.fstack{margin-bottom:clamp(28px,3vw,44px)}
+.page.hp-plain{padding-top:clamp(40px,5vw,76px);padding-bottom:clamp(40px,5vw,76px)}
+@media(max-width:700px){
+.band,.hc,.belong{padding-top:48px;padding-bottom:48px}
+.hc.hc-grid{padding-top:20px;padding-bottom:48px}
+.endq{padding-top:44px;padding-bottom:44px}
+.sl{padding-top:44px;padding-bottom:40px}
+.foot2{padding-top:44px}
+}
+/* never scroll sideways */
+html,body{overflow-x:hidden;max-width:100%}
+img,svg,video{max-width:100%}
 </style>
 </head>
 <body>
